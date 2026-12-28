@@ -1,0 +1,65 @@
+name: Deploy VvE naar vve.stormboekhouders.nl
+# Start alleen met de hand: Actions > deze workflow > Run workflow.
+# Samenvoegen met main zet dus nog niets online.
+on:
+  workflow_dispatch:
+    inputs:
+      versie:
+        description: "proef = niet in Google, productie = vindbaar in Google"
+        type: choice
+        options: [proef, productie]
+        default: proef
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-vve
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERSIE: ${{ inputs.versie }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rekenregels en build testen
+        working-directory: storm-vve-site
+        run: npm test
+      - name: Gekozen versie bouwen in dist/
+        working-directory: storm-vve-site
+        run: |
+          if [ "$VERSIE" = "productie" ]; then
+            npm run build
+          else
+            node tools/build.mjs --proef
+            mv .proef dist
+          fi
+          test -f dist/index.html && test -f dist/.htaccess
+      - name: Upload via SFTP naar de map van het subdomein
+        env:
+          HOST: ${{ secrets.ONECOM_HOST }}
+          USER: ${{ secrets.ONECOM_USER }}
+          PASS: ${{ secrets.ONECOM_PASSWORD }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y lftp
+          lftp -u "$USER","$PASS" sftp://$HOST -e "set sftp:auto-confirm yes; set cmd:fail-exit yes; cd webroots/dab410c4; pwd; mirror -R --verbose storm-vve-site/dist/ ./; bye"
+      - name: Controleren of de nieuwe pagina online staat
+        run: |
+          VERWACHT=$(grep -o 'vve\.css?v=[0-9a-f]*' storm-vve-site/dist/index.html)
+          for i in 1 2 3 4 5 6; do
+            PAGINA=$(curl -fsS -m 20 "https://vve.stormboekhouders.nl/?controle=$GITHUB_RUN_ID-$i" || true)
+            if grep -qF "$VERWACHT" <<< "$PAGINA"; then
+              if grep -q 'content="noindex' <<< "$PAGINA"; then ONLINE=proef; else ONLINE=productie; fi
+              if [ "$ONLINE" = "$VERSIE" ]; then echo "Online: $VERSIE"; exit 0; fi
+            fi
+            sleep 10
+          done
+          echo "::error::De upload is klaar, maar de verwachte versie is nog niet zichtbaar."
+          exit 1

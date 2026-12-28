@@ -1,0 +1,15 @@
+{
+  "name": "storm-vve-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landingpage vve.stormboekhouders.nl. Geen externe afhankelijkheden, Node 20 of nieuwer.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/build.mjs --proef && node tools/serve.mjs .proef 4173",
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/unit.test.mjs tests/build.test.mjs",
+    "test:browser": "node tools/build.mjs --proef && node --test --test-concurrency=4 tests/browser-prijs.test.mjs tests/browser-check.test.mjs tests/browser-contact.test.mjs tests/browser-weergave.test.mjs",
+    "beelden": "node tools/beelden.mjs"
+  }
+}
