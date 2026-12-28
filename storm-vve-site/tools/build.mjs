@@ -87,7 +87,8 @@ export function bouw({ proef = false, onderhoud = CONFIG.onderhoud.actief, uit =
   writeFileSync(join(uit, 'index.html'), vul('index.html'));
   writeFileSync(join(uit, '404.html'), vul('404.html'));
   writeFileSync(join(uit, '.htaccess'), vul('htaccess.txt'));
-  writeFileSync(join(uit, 'robots.txt'), proef ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
+  // Proef: crawlen mag, anders kan een zoekmachine de noindex-regel niet lezen.
+  writeFileSync(join(uit, 'robots.txt'), proef ? 'User-agent: *\nAllow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
   if (!proef) {
     writeFileSync(join(uit, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site.url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
   }

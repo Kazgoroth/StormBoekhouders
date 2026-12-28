@@ -29,7 +29,8 @@ test('productiebuild is indexeerbaar en zelfstandig', () => {
 test('proefbuild blijft buiten de index', () => {
   const m = bouw({ proef: true, uit: tijdelijk() });
   assert.match(lees(m), /name="robots" content="noindex, nofollow"/);
-  assert.match(lees(m, 'robots.txt'), /Disallow: \//);
+  // Niet blokkeren: een zoekmachine moet de noindex-regel kunnen lezen.
+  assert.doesNotMatch(lees(m, 'robots.txt'), /Disallow|Sitemap/);
   assert.ok(!existsSync(join(m, 'sitemap.xml')));
   rmSync(m, { recursive: true });
 });
