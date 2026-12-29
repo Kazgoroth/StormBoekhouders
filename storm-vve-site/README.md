@@ -105,9 +105,9 @@ Gecontroleerd op 28 december 2026.
 1. **Tarief en doelgroep.** € 99 per maand, € 295 eenmalig, inclusief btw, 4 t/m 8 rechten en maximaal 10 facturen komen uit het voorlopige pilotplan.
 2. **Dienstverlening.** Klopt de lijst onder "Storm verzorgt", en lukt een maandelijks overzicht met controle door een medewerker?
 3. **Agenda en contact.** De agenda is de algemene kennismaking van 30 minuten en hetzelfde als op de hoofdsite. Is die ook voor VvE's bedoeld?
-4. **Vestigingsadres.** De hoofdsite noemt Rietbaan 16 in Capelle, de privacyverklaring Prins Alexanderpad 21 in Nieuwerkerk aan den IJssel. Deze pagina volgt de hoofdsite.
+4. **Vestigingsadres.** Daniel bevestigde op 29 december 2026 Rietbaan 16-20 unit 14 in Capelle aan den IJssel. Dat staat op deze pagina en op alle pagina's van de hoofdsite, ook in de privacyverklaring en voorwaarden. De inschrijving bij de KvK moet nog worden gewijzigd.
 5. **Beeldrechten.** Het gebouw en de fiets zijn nieuw getekend. De personen komen uit de bestaande merkillustraties. Mogen die worden bewerkt en hergebruikt?
 6. **Privacyverklaring en voorwaarden.** Die richten zich op ondernemers en particulieren. Passen ze ook bij gegevens van VvE-eigenaars?
-7. **Portalen.** De pagina toont een bestuurs- en eigenaarsportaal als demonstratie. Klopt het dat Storm dit kan aanbieden, en zit het in het basispakket?
-8. **Liftkosten.** Het voorbeeld heeft een aparte verdeling van de liftkosten. De calculator stuurt een complexe kostenverdeling naar maatwerk. Valt zo'n liftverdeling binnen het basispakket?
+7. **Portalen.** Daniel bevestigde op 29 december 2026 dat ze beschikbaar zijn. Of ze in het basispakket van € 99 zitten, staat niet op de pagina en is nog te bevestigen.
+8. **Liftkosten.** Een aparte liftverdeling kan met kostenplaatsen (bevestigd op 29 december 2026). De calculator stuurt een complexe kostenverdeling nog naar maatwerk. Of een liftverdeling binnen de vaste prijs valt, is nog te bevestigen.
 9. **Reservering.** Laat de actuele wettekst op wetten.overheid.nl nog nakijken, of zet de rekentool uit.
