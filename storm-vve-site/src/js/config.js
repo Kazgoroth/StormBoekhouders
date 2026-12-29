@@ -27,7 +27,7 @@ export const CONFIG = Object.freeze({
     juridisch: 'Storm Corp B.V.',
     kvk: '84671416',
     btw: 'NL863307668B01',
-    straat: 'Rietbaan 16',
+    straat: 'Rietbaan 16-20 unit 14',
     plaats: 'Capelle aan den IJssel',
   },
 

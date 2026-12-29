@@ -6,13 +6,13 @@ import { wacht } from '../tools/browser.mjs';
 import { CT, PT, bewaar, check, controleerConsole, map, nepPrint, open, p, prijs, stappen, tekst, url, vakFoto } from './hulp.mjs';
 
 test('breedtes: geen horizontale scroll en grote raakvlakken', async () => {
-  for (const w of [320, 375, 390, 768, 1024, 1440]) {
+  for (const w of [320, 360, 375, 390, 768, 1024, 1440]) {
     await open(w, 800);
     const over = async (waar) => assert.ok(await p.js('document.documentElement.scrollWidth <= innerWidth'), `${w}px ${waar}`);
     await over('begin'); await prijs(); await over('prijs'); await check(['nee', 'deels', 'onbekend', 'ja', 'ja', 'geenboekjaar', 'ja', 'ja']); await over('check');
-    const klein = await p.js(`[...document.querySelectorAll('.btn,.menu-toggle,summary,.keuze,.vink,.stepper button,.tekst-knop')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.className + e.textContent.slice(0, 30))`);
+    const klein = await p.js(`[...document.querySelectorAll('.btn,.menu-toggle,summary,.keuze,.vink,.stepper button,.tekst-knop,.car button,.vergroot')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.className + e.textContent.slice(0, 30))`);
     assert.deepEqual(klein, [], `${w}px`);
-    const afgesneden = await p.js(`[...document.querySelectorAll('.telling li,.btn,.keuze span,.cijfers div,.wiz-steps li,.ramen li,.status')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)`);
+    const afgesneden = await p.js(`[...document.querySelectorAll('.telling li,.btn,.keuze span,.cijfers div,.wiz-steps li,.ramen li,.status,.car-labels button,.reken dl>div,.main-nav')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)`);
     assert.deepEqual(afgesneden, [], `${w}px afgesneden tekst`);
     if (w === 390) { await vakFoto('mobiel-prijsuitkomst', '.calc', 8); await vakFoto('mobiel-check-resultaat', CT, 8); }
     if (w === 320) { await vakFoto('mobiel-320-check', CT, 8); await vakFoto('mobiel-320-prijs', PT, 8); }
@@ -45,8 +45,8 @@ test('zonder JavaScript blijft de kern leesbaar', async () => {
   await bewaar('mobiel-zonder-js');
   await p.cdp('Emulation.setScriptExecutionDisabled', { value: false });
   const zichtbaar = async (sel) => p.js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return !!e && e.getClientRects().length > 0; })()`);
-  for (const x of ['.hero-prijs', '#prijs-tool .zonder-js', '#check-tool .zonder-js', '#prijs-samenvatting .price', '.mobile-nav', '#contact .btn']) assert.ok(await zichtbaar(x), x);
-  assert.equal(await zichtbaar('.menu-toggle'), false);
+  for (const x of ['.hero-prijs', '#prijs-tool .zonder-js', '#check-tool .zonder-js', '#prijs-samenvatting .price', '.mobile-nav', '#contact .btn', '#bestuur-1 h3', '#bestuur-2 h3', '#bestuur-3 h3', '#eigenaar-1 h3', '#eigenaar-2 h3', '#eigenaar-3 table', '#bestuur-3 .reken', '#deel .zonder-js']) assert.ok(await zichtbaar(x), x);
+  for (const x of ['.menu-toggle', '.car-labels', '.car-knoppen', '[data-deel]', '#lift-tool fieldset']) assert.equal(await zichtbaar(x), false, x);
 });
 
 test('desktop: opening', async () => {

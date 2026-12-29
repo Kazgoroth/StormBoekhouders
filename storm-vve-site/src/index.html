@@ -41,6 +41,7 @@
   <symbol id="i-open" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
   <symbol id="i-let" viewBox="0 0 24 24"><path d="M12 5v9M12 18.4v.1"/></symbol>
   <symbol id="i-vraag" viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.1-1.5 2.3M12 18.4v.1"/></symbol>
+  <symbol id="i-groter" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M10.5 8v5M8 10.5h5"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></symbol>
 </svg>
 
@@ -48,13 +49,13 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{{hoofdsite}}" aria-label="Storm Boekhouders, naar de hoofdsite"><img src="assets/img/logo.svg" width="160" height="64" alt="Storm Boekhouders"></a>
-    <nav class="main-nav" aria-label="Hoofdnavigatie"><a href="#diensten">Diensten</a><a href="#prijs">Prijs</a><a href="#gezondheidscheck">Gratis check</a><a href="#vragen">Veelgestelde vragen</a></nav>
+    <nav class="main-nav" aria-label="Hoofdnavigatie"><a href="#diensten">Diensten</a><a href="#voorbeeld">Voorbeeld</a><a href="#prijs">Prijs</a><a href="#gezondheidscheck">Gratis check</a><a href="#vragen">Veelgestelde vragen</a></nav>
     <div class="header-cta">
       <a class="btn btn-ink btn-small" href="#contact" data-open="kennismaking">Plan kennismaking</a>
       <button class="menu-toggle" type="button" aria-controls="mobiel-menu" aria-expanded="false" data-menu><span>Menu</span><i aria-hidden="true"></i></button>
     </div>
   </div>
-  <nav class="mobile-nav" id="mobiel-menu" aria-label="Mobiel menu"><div class="wrap mobile-nav-list"><a href="#diensten">Diensten</a><a href="#prijs">Prijs</a><a href="#gezondheidscheck">Gratis check</a><a href="#vragen">Veelgestelde vragen</a><a class="btn btn-ink" href="#contact" data-open="kennismaking">Plan kennismaking</a></div></nav>
+  <nav class="mobile-nav" id="mobiel-menu" aria-label="Mobiel menu"><div class="wrap mobile-nav-list"><a href="#diensten">Diensten</a><a href="#voorbeeld">Voorbeeld</a><a href="#prijs">Prijs</a><a href="#gezondheidscheck">Gratis check</a><a href="#vragen">Veelgestelde vragen</a><a class="btn btn-ink" href="#contact" data-open="kennismaking">Plan kennismaking</a></div></nav>
 </header>
 
 <main id="inhoud" tabindex="-1">
@@ -119,7 +120,7 @@
       </div>
     </div>
 
-    <div class="wie-kop" id="wie-doet-wat" data-rv><h2>Wij de administratie, <em>jullie de regie</em></h2></div>
+    <div class="wie-kop" id="wie-doet-wat" data-rv><h2>Wij de administratie, <em>jullie de regie</em></h2><p class="lead">Je besteedt de financiële administratie uit. De VvE blijft in zelfbeheer en het bestuur neemt de beslissingen.</p></div>
     <div class="wie-grid">
       <article class="wie wie-storm" data-rv>
         <h3>Storm verzorgt</h3>
@@ -159,6 +160,35 @@
         </ol>
       </div>
       <p class="journey-noot">Stuur via deze website geen bankbestanden, aktes of ledenlijsten.</p>
+    </div>
+  </section>
+
+  <div class="wrap voorbeeld-intro" id="voorbeeld" data-geen-balk>
+    <p class="voorbeeld-tekst">Het bestuur wil weten of er straks genoeg geld is voor het dak. Een eigenaar wil weten waarom de buren minder betalen. <em>Bekijk hoe Storm VvE beide vragen beantwoordt met de cijfers van één voorbeeldvereniging.</em></p>
+    <nav class="rolkeuze" aria-label="Kies jouw voorbeeld"><a class="btn btn-ghost" href="#voor-besturen">Ik zit in het bestuur</a><a class="btn btn-ghost" href="#voor-eigenaren">Ik ben appartementseigenaar</a></nav>
+    <p class="klein">Je ziet de portalen van Storm VvE met fictieve gegevens. In de kennismaking laten we zien hoe ze voor jullie VvE werken.</p>
+  </div>
+
+  <section class="wrap toon toon-bestuur" id="voor-besturen" aria-labelledby="bestuur-title" data-geen-balk>
+    <div class="toon-kop"><h2 id="bestuur-title">Wat ziet het VvE-bestuur <em>in het bestuursportaal?</em></h2>
+    <p class="lead">Het bestuur ziet hoeveel geld beschikbaar is, hoe de uitgaven afwijken van de begroting en wat er nodig is voor groot onderhoud. Zo bereiden jullie de ledenvergadering voor met de cijfers erbij.</p></div>
+    {{carrouselBestuur}}
+    <div class="toon-actie">
+      <div class="toon-knoppen"><a class="btn btn-amber" href="#prijs">Bereken de kosten voor jullie VvE</a><a class="link-arrow" href="#gezondheidscheck">Doe de gratis VvE-gezondheidscheck</a></div>
+      <p class="klein">De calculator berekent wat Storm voor de administratie rekent. De bedragen hierboven zijn van de voorbeeldvereniging zelf.</p>
+    </div>
+  </section>
+
+  <section class="wrap toon toon-eigenaar" id="voor-eigenaren" aria-labelledby="eigenaar-title" data-geen-balk>
+    <div class="toon-kop"><h2 id="eigenaar-title">Waar gaat mijn maandelijkse <em>VvE-bijdrage naartoe?</em></h2>
+    <p class="lead">In het eigenaarsportaal zie je of je bijdrage is ontvangen en welk deel naar de algemene kosten, de lift en het dak gaat. Kijk mee met de eigenaar van appartement C.</p></div>
+    {{carrouselEigenaar}}
+    {{samenvattingAC}}
+    <div class="toon-actie" id="deel">
+      <div class="toon-knoppen"><button class="btn btn-ink" type="button" data-deel>Deel dit voorbeeld met het bestuur</button><a class="link-arrow" href="#voor-besturen">Bekijk wat het bestuur ziet</a></div>
+      <div class="deel-paneel" data-paneel hidden><label for="deel-link">Link naar het voorbeeld voor het bestuur</label><div><input id="deel-link" type="text" readonly value="{{url}}#voor-besturen"><button class="btn btn-ghost" type="button">Kopieer link</button></div></div>
+      <p class="form-status" role="status"></p>
+      <p class="zonder-js">Deel dit voorbeeld met het bestuur via {{url}}#voor-besturen</p>
     </div>
   </section>
 
@@ -234,11 +264,14 @@
     <div class="faq-intro" data-rv><h2 id="vragen-title">Veelgestelde<br>vragen</h2><p class="lead">Staat jullie vraag er niet tussen? Stel hem gerust.</p><a class="link-arrow" href="mailto:{{email}}?subject=Vraag%20over%20VvE-administratie">Mail je vraag →</a></div>
     <div class="faq-list">
       <details><summary>Wat kost de administratie voor onze hele VvE en wat is eenmalig?<i aria-hidden="true"></i></summary><p>Het basispakket kost {{maand}} per maand voor de hele VvE. De inrichting kost eenmalig {{inrichting}}. Over de eerste twaalf maanden is dat samen {{eerstejaar}}. Dat is een rekenvoorbeeld, geen contractduur. Alle bedragen zijn inclusief btw. Na de intake bevestigen we de prijs.</p></details>
+      <details><summary>Wat is het verschil tussen mijn maandbijdrage en de prijs van VvE-administratie?<i aria-hidden="true"></i></summary><p>De maandbijdrage is wat je als eigenaar aan de vereniging betaalt. De prijscalculator berekent wat Storm voor de financiële administratie van de hele vereniging rekent. De {{vbBijdrage}} uit het voorbeeld is de bijdrage van appartement C.</p></details>
       <details><summary>Hoe tel ik appartementsrechten als er ook garages of bergingen zijn?<i aria-hidden="true"></i></summary><p>Tel de rechten uit de splitsingsakte, niet alleen de woningen. Een losse garage, parkeerplaats of berging kan een apart appartementsrecht zijn. Hoort de berging bij een woning, dan telt die meestal niet apart mee. Twijfel je? Kies in de calculator ‘Weet ik niet’.</p></details>
       <details><summary>Wat als onze VvE kleiner of groter is dan het basispakket?<i aria-hidden="true"></i></summary><p>Het basispakket is voor {{min}} t/m {{max}} appartementsrechten. Hebben jullie er minder of meer? Dan kijken we wat er nodig is en maken we een voorstel op maat.</p></details>
       <details><summary>Wie geeft betalingen vrij en wie neemt contact op bij achterstanden?<i aria-hidden="true"></i></summary><p>Dat doet het bestuur. Wij laten zien welke bijdragen openstaan. Het bestuur geeft betaalopdrachten en neemt contact op met de eigenaar. Incassotrajecten horen niet bij het abonnement.</p></details>
-      <details><summary>Wat ontvangen wij voor de ledenvergadering en kascommissie?<i aria-hidden="true"></i></summary><p>Jullie krijgen de jaarrekening, een conceptbegroting, het reserveoverzicht en de stukken die de kascommissie nodig heeft. De kascommissie doet zelf de controle. De vergadering bespreekt de stukken en neemt de besluiten.</p></details>
+      <details><summary>Wat kan ons VvE-bestuur voorbereiden voor de ledenvergadering en kascommissie?<i aria-hidden="true"></i></summary><p>Jullie krijgen de jaarrekening, een conceptbegroting, het reserveoverzicht en de stukken die de kascommissie nodig heeft. De kascommissie doet zelf de controle. De vergadering bespreekt de stukken en neemt de besluiten. In de demo vergelijkt het bestuur vooraf de uitgaven met de begroting en bekijkt het de verwachte kosten van de dakrenovatie. Zo zien de leden waarover ze moeten beslissen.</p></details>
       <details><summary>Kunnen we overstappen als de oude administratie nog niet klaar is?<i aria-hidden="true"></i></summary><p>Ja, dat kunnen we bespreken. We kijken eerst welke jaren en stukken ontbreken. Herstel van oude boekjaren valt buiten het basispakket. Daarvoor krijgen jullie vooraf een aparte offerte.</p></details>
+      <details><summary>Betaal ik als eigenaar op de begane grond mee aan de lift?<i aria-hidden="true"></i></summary><p>Dat is niet te bepalen aan de hand van je verdieping. In ons voorbeeld zijn A en B voor het liftcontract uitgesloten in de oefenakte. Storm kan zo’n aparte verdeling bijhouden met kostenplaatsen. Laat voor jullie eigen VvE de bepalingen en de kostenpost controleren.</p></details>
+      <details><summary>Hoe ziet een VvE of er genoeg is gespaard voor onderhoud?<i aria-hidden="true"></i></summary><p>Vergelijk de verwachte reserve op de betaaldatum met de geraamde kosten uit het onderhoudsplan. Bij De Rivierkade is er naar verwachting {{vbVerwacht}} beschikbaar voor een dak van {{vbDak}}. Het bestuur kan daardoor vooraf bespreken hoe de VvE {{vbTekort}} aanvult.</p></details>
       <details><summary>Regelt Storm ook onderhoud of het maken van een bouwkundig MJOP?<i aria-hidden="true"></i></summary><p>Nee. Een meerjarenonderhoudsplan laat je maken door een bouwkundige partij. Onderhoud en storingen regelt het bestuur. Wij houden wel bij wat er is gereserveerd en uitgegeven.</p></details>
       <details><summary>Wat gebeurt er met mijn antwoorden op de gratis check?<i aria-hidden="true"></i></summary><p>Die blijven in het geheugen van deze pagina. Ze worden niet verstuurd en niet opgeslagen. Sluit of ververs je de pagina, dan zijn ze weg. Neem je daarna contact op, dan sturen we je antwoorden niet mee.</p></details>
       <details><summary>Voor welke regio werken jullie?<i aria-hidden="true"></i></summary><p>Ons kantoor staat in Capelle aan den IJssel. We richten ons op kleine VvE’s in Rotterdam, Capelle en omgeving. Langskomen kan op afspraak.</p></details>
@@ -301,6 +334,17 @@
     <p class="fineprint">Je verstuurt de e-mail daarna zelf. Opent er niets? Kopieer de aanvraag en mail die naar <strong>{{email}}</strong>.</p>
     <div class="booking-alt"><span>Liever eerst praten?</span><button class="link-arrow" type="button" data-wissel>Plan kennismaking</button></div>
   </form>
+</dialog>
+
+<dialog class="dialog dialog-breed" id="dlg-scherm" aria-labelledby="dlg-s-titel">
+  <button class="dialog-close" type="button" aria-label="Sluiten" data-sluit>×</button>
+  <div class="dialog-body">
+    <h2 id="dlg-s-titel">Voorbeeldscherm</h2>
+    <p class="klein">Demo · VvE De Rivierkade · fictieve gegevens. De knoppen in deze afbeelding werken niet.</p>
+    <div class="akte" data-extra hidden></div>
+    <button class="btn btn-ghost btn-small" type="button" data-grootte>Toon op ware grootte</button>
+    <div class="kijk-vlak" tabindex="0" role="group" aria-label="Schermafbeelding, schuif om alles te zien"><img alt=""></div>
+  </div>
 </dialog>
 
 <p class="sr-only" role="status" id="melding"></p>

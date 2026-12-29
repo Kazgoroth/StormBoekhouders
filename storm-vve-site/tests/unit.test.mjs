@@ -176,3 +176,12 @@ test('aanvraag: deelt niets gevoeligs en respecteert eigen tekst', () => {
   assert.equal(t, begin);
   assert.match(mailLink('A & B', 'één\ntwee'), /subject=A%20%26%20B&body=%C3%A9%C3%A9n%0D%0Atwee$/);
 });
+
+test('voorbeeldvereniging: bijdragen en verschillen kloppen onderling', async () => {
+  const { VB, bijdrage } = await import('../src/js/voorbeeld.js');
+  assert.deepEqual([bijdrage('A').totaal, bijdrage('C').totaal, VB.verschil], [15000, 17500, 2500]);
+  assert.equal(VB.appartementen.reduce((s, a) => s + bijdrage(a).regels[1].cent, 0) * 12, VB.lift.jaarCent);
+  assert.equal(VB.appartementen.reduce((s, a) => s + bijdrage(a).totaal, 0) * 12, 1200000);
+  assert.deepEqual([VB.over, VB.inleg, VB.verwacht, VB.tekort, VB.ineens, VB.extraMaand], [12000, 30000, 2280000, 600000, 100000, 4167]);
+  assert.deepEqual([VB.terugAB, VB.terugCF, 2 * VB.terugAB + 4 * VB.terugCF], [4000, 1000, VB.lager - VB.liftMeer]);
+});
