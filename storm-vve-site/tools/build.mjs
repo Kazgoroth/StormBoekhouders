@@ -9,6 +9,8 @@ import { CONFIG } from '../src/js/config.js';
 import { CHECK } from '../src/js/check.js';
 import { INBEGREPEN } from '../src/js/prijs.js';
 import { esc, euro } from '../src/js/format.js';
+import { VB, bijdrage } from '../src/js/voorbeeld.js';
+import { carrousel, samenvattingAC } from '../src/carrousels.mjs';
 
 export const CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
 
@@ -65,6 +67,8 @@ export function bouw({ proef = false, onderhoud = CONFIG.onderhoud.actief, uit =
     referentie: CONFIG.onderhoud.referentieTekst, bron: CONFIG.onderhoud.bron, controledatum: CONFIG.onderhoud.gecontroleerdOp,
     inbegrepen: INBEGREPEN.map((i) => `<li>${esc(i)}</li>`).join(''),
     checklijst: CHECK.map((q) => `<li>${esc(q.vraag)}<br><span class="klein">${esc(q.nee)}</span></li>`).join(''),
+    carrouselBestuur: carrousel('bestuur'), carrouselEigenaar: carrousel('eigenaar'), samenvattingAC,
+    vbBijdrage: euro(bijdrage('C').totaal), vbVerwacht: euro(VB.verwacht), vbDak: euro(VB.dakkosten), vbTekort: euro(VB.tekort),
     jsonld: JSON.stringify(jsonld).replaceAll('<', '\\u003c'),
   };
   const vul = (naam) => readFileSync(join(src, naam), 'utf8')

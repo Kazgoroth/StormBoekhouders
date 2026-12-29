@@ -26,6 +26,19 @@ test('productiebuild is indexeerbaar en zelfstandig', () => {
   rmSync(m, { recursive: true });
 });
 
+test('voorbeelden staan volledig in de HTML', () => {
+  const m = bouw({ uit: tijdelijk() });
+  const h = lees(m).replaceAll('\u00a0', ' ');
+  for (const t of ['blijft € 120 over', '€ 40 terug', '€ 10 terug', '€ 1.000 ineens', '€ 41,67', '€ 22.800', '€ 15.600', '€ 6.000', 'mijn € 175?', 'De rechten A en B zijn uitgesloten', '€ 1.200 per jaar ÷ 4 appartementen ÷ 12 maanden = € 25', '€ 25 verschil per maand']) assert.ok(h.includes(t), t);
+  for (const id of ['voor-besturen', 'voor-eigenaren']) assert.equal((h.match(new RegExp(`id="${id}"`, 'g')) ?? []).length, 1);
+  const ids = [...h.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]);
+  assert.equal(new Set(ids).size, ids.length, 'unieke id\'s');
+  assert.equal((h.match(/fictieve gegevens/g) ?? []).length >= 7, true);
+  assert.doesNotMatch(h, /localhost|<iframe|\buw\b/i);
+  for (const [img] of h.matchAll(/<img[^>]*assets\/img\/\d[^>]*>/g)) for (const a of ['width="', 'height="', 'loading="lazy"', 'alt="']) assert.ok(img.includes(a) && !img.includes('alt=""'), img);
+  rmSync(m, { recursive: true });
+});
+
 test('proefbuild blijft buiten de index', () => {
   const m = bouw({ proef: true, uit: tijdelijk() });
   assert.match(lees(m), /name="robots" content="noindex, nofollow"/);

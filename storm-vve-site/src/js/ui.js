@@ -10,6 +10,14 @@ export function meld(tekst) {
   timer = setTimeout(() => { document.getElementById('melding').textContent = tekst; }, 500);
 }
 
+/** Sluitknop en klik op de achtergrond voor een native dialoog. */
+export function sluitbaar(d) {
+  d.querySelector('[data-sluit]').addEventListener('click', () => d.close());
+  let opAchtergrond = false;
+  d.addEventListener('pointerdown', (e) => { opAchtergrond = e.target === d; });
+  d.addEventListener('click', (e) => { if (e.target === d && opAchtergrond) d.close(); });
+}
+
 /** Zet focus op een kop en scroll alleen als die niet goed in beeld staat. */
 export function naarKop(tool, kop) {
   kop.focus({ preventScroll: true });

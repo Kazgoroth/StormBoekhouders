@@ -13,6 +13,7 @@ Uitvoeren vanuit `storm-vve-site/`. Starten en bouwen kan met Node 20 of nieuwer
 | `npm run test:browser` | Gebruikersroutes in een echte browser, vernieuwt `docs/screenshots` en de voorbeeld-pdf's |
 | `npm run build` | Productieversie in `dist/` |
 | `npm run beelden` | Maakt de hero- en deelafbeelding opnieuw |
+| `npm run schermen` | Maakt kleinere varianten en mobiele uitsneden van de demoschermen |
 
 ## Waar pas je wat aan?
 
@@ -22,6 +23,8 @@ Uitvoeren vanuit `storm-vve-site/`. Starten en bouwen kan met Node 20 of nieuwer
 | E-mailadres, agenda, bedrijfsgegevens | `src/js/config.js`, `contact` en `bedrijf` |
 | Onderhoudsreferentie en uitschakelen | `src/js/config.js`, `onderhoud` (`actief: false` haalt de rekentool uit de build) |
 | Paginateksten en FAQ | `src/index.html` |
+| Teksten en beelden van de twee carrousels | `src/carrousels.mjs` |
+| Bedragen van voorbeeldvereniging De Rivierkade | `src/js/voorbeeld.js`. Werkt door in de carrousels, de vergelijking A/C en de FAQ. De demoschermen zelf zijn afbeeldingen en veranderen niet mee |
 | Vragen en redenen van de calculator, lijst "Dit zit erin" | `src/js/prijs.js` |
 | Vragen, adviezen en volgorde van de check | `src/js/check.js` |
 | Conceptaanvraag | `src/js/aanvraag.js` |
@@ -83,6 +86,20 @@ Gecontroleerd op 28 december 2026.
 | `.htaccess` op de echte Apache-server | Niet uitgevoerd |
 | Fysieke printer en echte e-mailapp | Niet uitgevoerd |
 
+## Productvoorbeelden, toegevoegd op 29 december 2026
+
+`src/carrousels.mjs` levert gewone HTML. `src/js/ui-carrousel.js` maakt daar twee onafhankelijke carrousels van. De vergelijking A/C (`ui-lift.js`), de vergroting (`ui-scherm.js`) en het delen (`ui-deel.js`) staan los van de prijscalculator. Delen gebruikt altijd het openbare adres met `#voor-besturen`.
+
+| Proef | Resultaat |
+|---|---|
+| Labels, vorige/volgende, uiteinden, teller, statusmelding | Geslaagd |
+| B3 open, dan C → A → C: € 175 → € 150 → € 175, B3 en prijsuitkomst onveranderd | Geslaagd |
+| Ankers, vergroting, akte, Escape, focus terug | Geslaagd |
+| Delen, annuleren, kopiëren en kopiëren mislukt (nagebootst, niets verstuurd) | Geslaagd |
+| Vegen, verticaal scrollen, geen dubbele beelddownloads | Geslaagd |
+| 320 t/m 1440 px, 200% zoom, contrast, zonder JavaScript | Geslaagd |
+| Safari, Firefox, echte telefoons, schermlezers en het deelvenster van een echt apparaat | Niet uitgevoerd |
+
 ## Te bevestigen door Daniel vóór publicatie
 
 1. **Tarief en doelgroep.** € 99 per maand, € 295 eenmalig, inclusief btw, 4 t/m 8 rechten en maximaal 10 facturen komen uit het voorlopige pilotplan.
@@ -91,4 +108,6 @@ Gecontroleerd op 28 december 2026.
 4. **Vestigingsadres.** De hoofdsite noemt Rietbaan 16 in Capelle, de privacyverklaring Prins Alexanderpad 21 in Nieuwerkerk aan den IJssel. Deze pagina volgt de hoofdsite.
 5. **Beeldrechten.** Het gebouw en de fiets zijn nieuw getekend. De personen komen uit de bestaande merkillustraties. Mogen die worden bewerkt en hergebruikt?
 6. **Privacyverklaring en voorwaarden.** Die richten zich op ondernemers en particulieren. Passen ze ook bij gegevens van VvE-eigenaars?
-7. **Reservering.** Laat de actuele wettekst op wetten.overheid.nl nog nakijken, of zet de rekentool uit.
+7. **Portalen.** De pagina toont een bestuurs- en eigenaarsportaal als demonstratie. Klopt het dat Storm dit kan aanbieden, en zit het in het basispakket?
+8. **Liftkosten.** Het voorbeeld heeft een aparte verdeling van de liftkosten. De calculator stuurt een complexe kostenverdeling naar maatwerk. Valt zo'n liftverdeling binnen het basispakket?
+9. **Reservering.** Laat de actuele wettekst op wetten.overheid.nl nog nakijken, of zet de rekentool uit.

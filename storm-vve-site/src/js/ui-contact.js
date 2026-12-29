@@ -1,6 +1,6 @@
 import { BASISTEKST, deelbareRegels, mailLink, wisselRegel } from './aanvraag.js';
 import { esc } from './format.js';
-import { kopieer } from './ui.js';
+import { kopieer, sluitbaar } from './ui.js';
 
 /** Native dialogen: Escape, focus binnen het venster en herstel van de focus zitten er al in. */
 export function startContact({ calculator }) {
@@ -15,10 +15,7 @@ export function startContact({ calculator }) {
 
   const open = (d) => { terug ??= document.activeElement; d.showModal(); d.scrollTop = 0; };
   for (const d of [kennis, aanvraag]) {
-    d.querySelector('[data-sluit]').addEventListener('click', () => d.close());
-    let opAchtergrond = false;
-    d.addEventListener('pointerdown', (e) => { opAchtergrond = e.target === d; });
-    d.addEventListener('click', (e) => { if (e.target === d && opAchtergrond) d.close(); });
+    sluitbaar(d);
     d.addEventListener('close', () => {
       if (document.querySelector('dialog[open]')) return;
       if (terug?.isConnected) terug.focus({ preventScroll: true });
