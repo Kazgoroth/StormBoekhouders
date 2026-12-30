@@ -164,14 +164,39 @@ export function toelichting(t) {
   return delen.join(' ');
 }
 
+/**
+ * Hulp voor een slapende VvE. Telt nooit mee in de uitkomst.
+ * stil: de bezoeker geeft zelf aan dat de VvE stilligt. Anders pas bij twee signalen samen:
+ * zowel bevoegdheden als jaarstukken met 'Nee'. Eén antwoord bewijst geen inactiviteit.
+ */
+export function herstartHulp(antwoorden, stil = false) {
+  if (stil) {
+    return {
+      soort: 'advies',
+      kop: 'Jullie VvE ligt stil. Zo begin je opnieuw',
+      tekst: 'Verzamel samen met de andere eigenaren de splitsingsakte, de laatste besluiten, de inschrijving bij de KvK en de bankgegevens. Breng daarna in kaart welke cijfers ontbreken. Storm kan helpen met de administratie en de eerste begroting.',
+    };
+  }
+  if (antwoorden[0] === 'nee' && antwoorden[5] === 'nee') {
+    return {
+      soort: 'verwijzing',
+      kop: 'Ligt jullie VvE stil?',
+      tekst: 'Zo pakken jullie de draad weer op: breng eerst de stukken, de rollen en de rekeningen in kaart. Is jullie VvE wel actief? Dan kun je dit overslaan.',
+    };
+  }
+  return null;
+}
+
 /** Platte tekst, bruikbaar als afdrukken op het apparaat niet lukt. */
-export function tekstSamenvatting(antwoorden, datum) {
+export function tekstSamenvatting(antwoorden, datum, stil = false) {
   const t = telCheck(antwoorden);
   const r = ['VvE-gezondheidscheck', datum, '', kop(t), tellingTekst(t), toelichting(t), ''];
   if (t.stappen.length) {
     r.push('EERSTE STAPPEN');
     t.stappen.forEach((nr, i) => r.push(`${i + 1}. ${CHECK[nr - 1].onderwerp}: ${CHECK[nr - 1][antwoorden[nr - 1]]}`));
   } else r.push('VOOR DE VOLGENDE VERGADERING', TIP_ALLES_OP_ORDE);
+  const hulp = herstartHulp(antwoorden, stil);
+  if (hulp) r.push('', hulp.kop.toUpperCase(), hulp.tekst);
   r.push('', 'ALLE ANTWOORDEN');
   CHECK.forEach((q, i) => r.push(`${q.nr}. ${q.onderwerp} (${LABELS[antwoorden[i]]}): ${GROEP[antwoorden[i]].titel}. ${q[antwoorden[i]]}`));
   r.push('', BEPERKING);

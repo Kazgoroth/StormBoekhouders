@@ -12,9 +12,9 @@ test('dialogen: focus, Escape, klembord en geen schijnbevestiging', async () => 
   assert.equal(await bestaat('dialog[open]'), false); assert.ok(await focusIn('.header-cta [data-open]'), 'focus hersteld');
   await prijs(); await p.klik(`${PT} .acties [data-aanvraag]`); await bewaar('desktop-aanvraag');
   await p.js("Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('nee')) } }); 1");
-  await p.klik('[data-kopieer]'); assert.match(await tekst('#dlg-aanvraag [data-status]'), /geselecteerd/);
+  await p.klik('#dlg-aanvraag [data-kopieer]'); assert.match(await tekst('#dlg-aanvraag [data-status]'), /geselecteerd/);
   await p.js("navigator.clipboard.writeText = async (t) => { window.gekopieerd = t; }; 1");
-  await p.klik('[data-kopieer]'); assert.match(await tekst('#dlg-aanvraag [data-status]'), /verstuur hem zelf/); assert.match(await p.js('window.gekopieerd'), /voorstel/);
+  await p.klik('#dlg-aanvraag [data-kopieer]'); assert.match(await tekst('#dlg-aanvraag [data-status]'), /verstuur hem zelf/); assert.match(await p.js('window.gekopieerd'), /voorstel/);
   assert.doesNotMatch(await tekst('#dlg-aanvraag'), /ontvangen\b(?!.*voor)|bedankt/i);
   await p.klik('#dlg-aanvraag [data-wissel]'); assert.equal(await p.js("document.querySelector('dialog[open]').id"), 'dlg-kennismaking');
   await p.klik('#dlg-kennismaking [data-sluit]'); assert.ok(await focusIn(`${PT} [data-aanvraag]`));
@@ -22,9 +22,9 @@ test('dialogen: focus, Escape, klembord en geen schijnbevestiging', async () => 
 
 test('toetsenbord: prijs en check zonder muis', async () => {
   await open();
-  await p.js("document.querySelector('#rechten').focus()"); await p.cdp('Input.insertText', { text: '6' });
+  await p.js("document.querySelector('#woningen').focus()"); await p.cdp('Input.insertText', { text: '6' });
   const naar = async (sel) => { for (let i = 0; i < 40; i++) { if (await p.js(`document.activeElement.matches(${JSON.stringify(sel)})`)) return; await p.toets('Tab'); } throw new Error(`Niet bereikbaar met Tab: ${sel}`); };
-  await naar('[name=gebouw]'); await p.toets(' '); await naar(`${PT} [type=submit]`); await p.toets('Enter');
+  await naar('[name=gebouw]'); await p.toets(' '); await naar('[name=extra]'); await p.toets('ArrowDown'); await naar(`${PT} [type=submit]`); await p.toets('Enter');
   assert.match(await tekst(PT), /Stap 2 van 3/);
   await p.js(`document.querySelector('${CT} [data-start]').focus()`); await p.toets('Enter');
   await naar('[name=check]'); await p.toets('ArrowDown'); assert.ok(await bestaat('[name=check][value=deels]:checked'));
@@ -49,7 +49,7 @@ test('mobiel: menu en vaste balk bedekken niets', async () => {
 test('tekst op 200%', async () => {
   await open(640, 450); // 1280 px breed bij 200% zoom
   assert.ok(await p.js('document.documentElement.scrollWidth <= innerWidth'));
-  await prijs(); assert.match(await tekst(PT), /basispakket/); await check(ja8); assert.equal(await telling(), '8,0,0');
+  await prijs(); assert.match(await tekst(PT), /standaardtarief/); await check(ja8); assert.equal(await telling(), '8,0,0');
 });
 
 controleerConsole();

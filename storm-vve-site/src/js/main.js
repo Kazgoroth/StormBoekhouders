@@ -25,6 +25,12 @@ startLift($('lift-tool'));
 startScherm($('dlg-scherm'));
 startDeel($('deel'));
 
+// Een link naar de tarieventabel klapt die meteen open.
+const toonTarieven = () => { if (location.hash === '#tarieven') $('tarieven').open = true; };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#tarieven"]')) $('tarieven').open = true; });
+addEventListener('hashchange', toonTarieven);
+toonTarieven();
+
 // Mobiel menu
 const knop = document.querySelector('[data-menu]');
 const menu = $('mobiel-menu');

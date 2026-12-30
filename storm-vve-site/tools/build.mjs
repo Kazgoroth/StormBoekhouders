@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../src/js/config.js';
 import { CHECK } from '../src/js/check.js';
-import { INBEGREPEN } from '../src/js/prijs.js';
+import { BEREIK, INBEGREPEN, VANAF, bereken } from '../src/js/prijs.js';
 import { esc, euro } from '../src/js/format.js';
 import { VB, bijdrage } from '../src/js/voorbeeld.js';
 import { carrousel, samenvattingAC } from '../src/carrousels.mjs';
@@ -23,6 +23,8 @@ const MERKBESTANDEN = [
   'icons/favicon-32.png', 'icons/apple-touch-icon.png', 'img/logo.svg',
   'img/gesprek.webp', 'img/gesprek-320.webp', 'img/werk-verwerken.webp', 'img/werk-verwerken-320.webp', 'img/werk-overzicht.webp', 'img/werk-overzicht-320.webp',
   'img/werk-vooruitkijken.webp', 'img/werk-vooruitkijken-320.webp', 'img/opstart-afspraken.webp',
+  // Portretten zoals ze al op stormboekhouders.nl/over-ons.html staan.
+  'img/tm-menno-400.webp', 'img/tm-daniel-400.webp', 'img/tm-terence-400.webp',
 ];
 
 export function bouw({ proef = false, onderhoud = CONFIG.onderhoud.actief, uit = join(map, proef ? '.proef' : 'dist') } = {}) {
@@ -45,11 +47,11 @@ export function bouw({ proef = false, onderhoud = CONFIG.onderhoud.actief, uit =
         '@type': 'Service', '@id': `${site.url}#dienst`, name: 'VvE-administratie voor kleine VvE’s', serviceType: 'Financiële administratie voor verenigingen van eigenaars',
         url: site.url, provider: { '@id': `${site.hoofdsite}#bedrijf` },
         areaServed: ['Rotterdam', 'Capelle aan den IJssel'].map((name) => ({ '@type': 'City', name })),
-        audience: { '@type': 'Audience', audienceType: `Besturen van VvE’s met ${p.minRechten} t/m ${p.maxRechten} appartementsrechten` },
+        audience: { '@type': 'Audience', audienceType: `Besturen van VvE’s met ${BEREIK} woningen` },
         offers: {
           '@type': 'Offer', url: `${site.url}#prijs`,
           priceSpecification: [
-            { '@type': 'UnitPriceSpecification', name: 'Maandprijs voor de hele VvE', price: (p.maandCent / 100).toFixed(2), priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: true },
+            { '@type': 'UnitPriceSpecification', name: `Maandprijs voor de hele VvE, ${BEREIK} woningen, tarieven ${p.jaar}`, minPrice: (VANAF / 100).toFixed(2), maxPrice: (p.maandCent[p.maxWoningen] / 100).toFixed(2), priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: true },
             { '@type': 'PriceSpecification', name: 'Eenmalige inrichting', price: (p.inrichtingCent / 100).toFixed(2), priceCurrency: 'EUR', valueAddedTaxIncluded: true },
           ],
         },
@@ -58,11 +60,29 @@ export function bouw({ proef = false, onderhoud = CONFIG.onderhoud.actief, uit =
     ],
   };
 
+  const aantallen = Array.from({ length: p.maxWoningen - p.minWoningen + 1 }, (_, i) => p.minWoningen + i);
+  const tariefrijen = aantallen.map((n) => {
+    const r = bereken(n);
+    return `<tr><th scope="row">${n}</th><td>${euro(r.maand)}</td><td>${euro(r.jaar)}</td><td>${euro(r.eersteJaar)}</td></tr>`;
+  }).join('\n');
+  const uur = p.uurCent;
+  const extraWerk = [
+    ['Reguliere inrichting', euro(p.inrichtingCent), 'eenmalig per VvE', 'Voor een bestaande administratie die aansluit. We controleren de beginstanden, de gegevens en de kostenverdeling die jullie aanleveren.'],
+    ['Slapende VvE activeren', `vanaf ${euro(p.activerenVanafCent)}`, 'per traject', 'Na een intake. De prijs hangt af van ontbrekende stukken en het werk dat nodig is. In het voorstel staat welke inrichting, welk herstelwerk en welke eventuele externe kosten zijn inbegrepen.'],
+    ['Online begeleiding van de ALV', euro(p.alvCent), 'per vergadering', `Alleen op verzoek, voor één vergadering tot ${p.alvMinuten} minuten. Werk daarbuiten stemmen we vooraf af.`],
+    ['Aanvullende financiële analyse', `vanaf ${euro(p.analyseVanafCent)}`, 'per vraag', 'Vooraf een offerte voor de vraag en de uitwerking.'],
+    ['Herstel van achterstallige boekjaren', 'Op offerte', '', 'Dit begroten we altijd apart.'],
+    ['Extra administratiewerk', euro(uur.administratie), 'per uur', ''],
+    ['Financieel specialist', euro(uur.specialist), 'per uur', ''],
+    ['Complex advies', euro(uur.advies), 'per uur', ''],
+  ].map(([werk, prijs, eenheid, uitleg]) => `<div><dt>${werk}${uitleg ? `<span>${uitleg}</span>` : ''}</dt><dd><b>${prijs}</b>${eenheid ? `<span>${eenheid}</span>` : ''}</dd></div>`).join('\n');
+
   const w = {
     url: site.url, hoofdsite: site.hoofdsite, versie, jaar: new Date().getFullYear(), csp: CSP,
     robots: proef ? '<meta name="robots" content="noindex, nofollow">\n' : '',
-    maand: euro(p.maandCent), inrichting: euro(p.inrichtingCent), eerstejaar: euro(12 * p.maandCent + p.inrichtingCent),
-    min: p.minRechten, max: p.maxRechten, facturen: p.maxFacturen, fictief: euro(15000),
+    vanaf: euro(VANAF), inrichting: euro(p.inrichtingCent), activeren: euro(p.activerenVanafCent), alv: euro(p.alvCent), alvMinuten: p.alvMinuten, tariefjaar: p.jaar,
+    maand2: euro(bereken(2).maand), maand3: euro(bereken(3).maand), maand6: euro(bereken(6).maand), maand8: euro(bereken(8).maand), eerstejaar6: euro(bereken(6).eersteJaar), maandMax: euro(bereken(p.maxWoningen).maand),
+    tariefrijen, extraWerk, min: p.minWoningen, max: p.maxWoningen, facturen: p.maxFacturen, fictief: euro(15000),
     email: contact.email, agenda: esc(contact.agenda), juridisch: bedrijf.juridisch, kvk: bedrijf.kvk, btw: bedrijf.btw, straat: bedrijf.straat, plaats: bedrijf.plaats,
     referentie: CONFIG.onderhoud.referentieTekst, bron: CONFIG.onderhoud.bron, controledatum: CONFIG.onderhoud.gecontroleerdOp,
     inbegrepen: INBEGREPEN.map((i) => `<li>${esc(i)}</li>`).join(''),

@@ -1,8 +1,9 @@
 import { CONFIG } from './config.js';
-import { esc, euro, leesAantal } from './format.js';
-import { BIJZONDER, INBEGREPEN, VRAGEN, afwijkingen, antwoordRegels, beoordeel, controleerStap, leegPrijs, wisselBijzonder } from './prijs.js';
+import { datumNL, esc, euro, leesAantal } from './format.js';
+import { AANVRAAG_ANDERS, AANVRAAG_TITEL } from './aanvraag.js';
+import { BEREIK, BIJZONDER, INBEGREPEN, VANAF, VRAGEN, antwoordRegels, beoordeel, controleerStap, leegPrijs, omschrijving, tekstUitkomst, tussenstand, wisselBijzonder, woningenTekst } from './prijs.js';
 import { printPrijs, wisRapport } from './afdruk.js';
-import { icoon, keuzeVeld, meld, naarKop, toonFouten } from './ui.js';
+import { icoon, keuzeVeld, kopieer, meld, naarKop, toonFouten } from './ui.js';
 
 const P = CONFIG.prijs;
 const STAPPEN = ['Jullie gebouw', 'De administratie', 'Bijzonderheden'];
@@ -12,24 +13,22 @@ export function startPrijs({ root, aside, balk, openAanvraag }) {
   let scherm = 1; // 1, 2, 3 of 'uitkomst'
   let asideStand = '';
 
-  const prijsRegel = `${euro(P.maandCent)} per maand · ${euro(P.inrichtingCent)} eenmalig`;
-
   // ---- Vragen ----
   const stapInhoud = {
     1: () => `
-      <p class="introtekst">Het basispakket is voor kleine VvE’s met ${P.minRechten} t/m ${P.maxRechten} appartementsrechten.</p>
-      <div class="q" data-veld="rechten">
-        <label class="q-label" for="rechten">Hoeveel appartementsrechten heeft de VvE?</label>
-        <p class="help" id="rechten-help">Het aantal staat in de splitsingsstukken. Een losse garage of parkeerplaats kan een apart recht zijn.</p>
+      <p class="introtekst">Vul het aantal woningen in, dan zie je meteen een richtprijs. Jullie andere antwoorden bepalen of het vaste tarief past.</p>
+      <div class="q" data-veld="woningen">
+        <label class="q-label" for="woningen">Hoeveel woningen telt jullie VvE?</label>
+        <p class="help" id="woningen-help">Tel de woningen in deze VvE. Een losse garage, berging of parkeerplaats tel je hier niet als woning mee.</p>
         <div class="aantal-rij">
-          <div class="stepper"><button type="button" data-stap="-1" aria-label="Een recht minder">−</button><input id="rechten" type="text" inputmode="numeric" autocomplete="off" maxlength="12" value="${esc(a.rechten)}" aria-describedby="rechten-help rechten-fout"><button type="button" data-stap="1" aria-label="Een recht meer">+</button></div>
-          <label class="vink"><input type="checkbox" data-los id="rechten-onbekend"${a.rechtenOnbekend ? ' checked' : ''}>Weet ik niet</label>
-        </div><p class="fout" id="rechten-fout"></p>
+          <div class="stepper"><button type="button" data-stap="-1" aria-label="Een woning minder">−</button><input id="woningen" type="text" inputmode="numeric" autocomplete="off" maxlength="12" value="${esc(a.woningen)}" aria-describedby="woningen-help woningen-fout"><button type="button" data-stap="1" aria-label="Een woning meer">+</button></div>
+          <label class="vink"><input type="checkbox" data-los id="woningen-onbekend"${a.woningenOnbekend ? ' checked' : ''}>Weet ik niet</label>
+        </div><p class="fout" id="woningen-fout"></p>
       </div>
-      ${vraag('gebouw', 'lijst')}`,
-    2: () => ['facturen', 'bestuur', 'rekeningen', 'jaarrekening'].map((v) => vraag(v)).join(''),
+      ${vraag('gebouw', 'lijst')}${vraag('extra')}`,
+    2: () => ['situatie', 'facturen', 'bestuur', 'rekeningen', 'jaarrekening'].map((v) => vraag(v)).join(''),
     3: () => keuzeVeld({
-      naam: 'bijzonder', vraag: 'Speelt er iets van het volgende?', help: 'Je kunt meer dan één antwoord kiezen.', meer: true, stijl: 'lijst',
+      naam: 'bijzonder', vraag: 'Speelt er iets van het volgende?', help: 'Je kunt meer dan één antwoord kiezen. Betalen alleen de bovenwoningen mee aan de lift? Dat is een gewone uitzondering, geen complexe verdeling.', meer: true, stijl: 'lijst',
       opties: Object.fromEntries(Object.entries(BIJZONDER).map(([k, v]) => [k, v.label])), gekozen: a.bijzonder,
     }),
   };
@@ -42,7 +41,7 @@ export function startPrijs({ root, aside, balk, openAanvraag }) {
 
   function kopbalk() {
     const reik = bereikbaar();
-    return `<p class="calc-mini"><span>Basispakket, hele VvE</span><strong>${prijsRegel}</strong></p>
+    return `<p class="calc-mini"></p>
       <ol class="wiz-steps" aria-label="Stappen">${STAPPEN.map((naam, i) => {
         const nr = i + 1; const nu = scherm === nr; const klaar = reik > nr;
         return `<li><button type="button" data-naar="${nr}" class="${nu ? 'is-current' : klaar ? 'is-done' : ''}"${nu ? ' aria-current="step"' : ''}${nr > reik ? ' disabled' : ''}><span class="wiz-num">${nr}</span><span class="wiz-label">${naam}</span></button></li>`;
@@ -63,7 +62,7 @@ export function startPrijs({ root, aside, balk, openAanvraag }) {
           ${scherm < 3 && heel ? '<button class="btn btn-ghost btn-small" type="button" data-uitkomst>Naar uitkomst</button>' : ''}
           <button class="btn ${scherm < 3 ? 'btn-ink' : 'btn-teal'} btn-small" type="submit">${scherm < 3 ? 'Volgende →' : 'Bekijk de uitkomst'}</button></div></form>`;
       root.querySelector('.wiz-progress i').style.width = `${(scherm / 3) * 100}%`;
-      zetRechten();
+      zetWoningen();
     }
     tekenSamenvatting();
     if (focus) naarKop(root, root.querySelector('[data-kop]'));
@@ -74,71 +73,103 @@ export function startPrijs({ root, aside, balk, openAanvraag }) {
     const u = beoordeel(a);
     const antwoorden = `<div><h4>Jullie antwoorden</h4><dl class="antwoorden">${antwoordRegels(a).map((r) =>
       `<div><dt>${r.label}</dt><dd>${esc(r.waarde)}</dd><dd class="knop"><button type="button" class="pas-aan" data-naar="${r.stap}" data-focus="${r.veld}">Pas aan<span class="sr-only">: ${r.label}</span></button></dd></div>`).join('')}</dl></div>`;
-    const open = u.open?.length ? `<div class="vak"><h4>Dit kunnen jullie nog opzoeken</h4><dl>${u.open.map((o) => `<dt>${esc(o.wat)}</dt><dd>${esc(o.waar)}</dd>`).join('')}</dl></div>` : '';
-    let kop; let midden;
+    const o = omschrijving(u);
+    const open = u.open.length ? `<div class="vak"><h4>Dit kunnen jullie nog opzoeken</h4><dl>${u.open.map((x) => `<dt>${esc(x.wat)}</dt><dd>${esc(x.waar)}</dd>`).join('')}</dl></div>` : '';
+    const redenen = u.redenen.length ? `<div class="vak reden"><h4>${u.status === 'maatwerk' ? 'Hierom past het vaste tarief niet' : 'Dit nemen we mee in het gesprek'}</h4><ul>${u.redenen.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : '';
+    const alineas = o.alineas.map((x) => `<p>${esc(x)}</p>`);
+    let midden;
     if (u.status === 'standaard') {
       const p = u.prijs;
-      kop = 'Dit lijkt te passen bij ons basispakket';
-      midden = `<p>Jullie betalen ${euro(p.maand)} per maand voor de hele VvE en eenmalig ${euro(p.inrichting)} voor de inrichting.</p>
+      midden = `${alineas[0]}
         <dl class="cijfers">
-          <div class="breed"><dt>Gemiddeld per appartementsrecht, bij ${u.rechten} rechten</dt><dd>${euro(p.perRecht, true)} <span class="klein">per maand</span></dd><p>Dit zijn de gemiddelde kosten van onze dienstverlening. Bij gelijke verdeling, zonder eenmalige inrichting. De werkelijke verdeling volgt uit jullie splitsingsstukken.</p></div>
-          <div><dt>12 maanden</dt><dd>${euro(p.jaar)}</dd></div>
+          <div><dt>12 maanden administratie</dt><dd>${euro(p.jaar)}</dd></div>
           <div><dt>Eerste 12 maanden, met inrichting</dt><dd>${euro(p.eersteJaar)}</dd></div>
         </dl>
-        <p class="klein">Alle bedragen zijn inclusief btw. De jaarbedragen zijn een rekenvoorbeeld, geen contractduur. Dit is een indicatie. Bij de intake controleren we of alles klopt.</p>`;
-    } else if (u.status === 'maatwerk') {
-      kop = 'We maken graag een voorstel op maat';
-      midden = `<p>Jullie situatie wijkt af van het basispakket. Daarom noemen we hier geen prijs.</p>
-        <div class="vak reden"><h4>Dit is anders dan bij het basispakket</h4><ul>${u.redenen.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>${open}`;
+        <p class="klein">${esc(o.noot)}</p>
+        <p class="los-bedrag">Dit is de vergoeding voor Storm. De bijdrage die eigenaren elke maand aan de VvE betalen, staat hier los van.</p>`;
     } else {
-      kop = 'Nog een paar dingen om te controleren';
-      midden = `<p>Er is niets bekend dat afwijkt van het basispakket. Met de informatie hieronder weten jullie of het echt past. Kom je er niet uit? Dan kijken we samen naar de stukken.</p>${open}`;
+      midden = alineas.join('') + redenen
+        + (u.vraagHerstart ? '<p class="los-bedrag">Ligt jullie VvE al langere tijd stil? <a href="#slapende-vve">Bekijk dan hoe je opnieuw begint</a>, of pas hieronder jullie situatie aan.</p>' : '')
+        + open + (o.noot ? `<p class="klein">${esc(o.noot)}</p>` : '');
     }
-    root.innerHTML = `<div class="uitkomst" data-status="${u.status}"><h3 tabindex="-1" data-kop>${kop}</h3>${midden}
+    root.innerHTML = `<div class="uitkomst" data-status="${u.status}"><h3 tabindex="-1" data-kop>${o.kop}</h3>${midden}
       <div class="acties"><button class="btn btn-amber" type="button" data-aanvraag>${ctaTekst(u.status)}</button><button class="btn btn-ghost" type="button" data-print>${icoon('print')}Print voor de vergadering</button></div>
-      ${antwoorden}<div><button class="tekst-knop" type="button" data-opnieuw>Opnieuw beginnen</button></div></div>`;
+      ${antwoorden}
+      <details class="tekstversie"><summary>Lukt printen niet? Bekijk de tekstversie</summary><label class="sr-only" for="prijs-tekst">Uitkomst als tekst</label><textarea id="prijs-tekst" rows="10" readonly>${esc(tekstUitkomst(a, u, datumNL()))}</textarea><button class="btn btn-ghost btn-small" type="button" data-kopieer>Kopieer tekst</button><p class="form-status" role="status"></p></details>
+      <div><button class="tekst-knop" type="button" data-opnieuw>Opnieuw beginnen</button></div></div>`;
   }
-  const ctaTekst = (status) => (status === 'standaard' ? 'Vraag een voorstel aan' : 'Bespreek jullie situatie');
+  const ctaTekst = (status) => AANVRAAG_TITEL[status] ?? AANVRAAG_ANDERS;
 
   // ---- Prijs rechts en in de mobiele balk ----
-  function stand() {
-    if (scherm === 'uitkomst') return beoordeel(a).status;
-    return afwijkingen(a).length ? 'maatwerk' : 'basis';
+  const stand = () => (scherm === 'uitkomst' ? beoordeel(a) : tussenstand(a));
+  const inrichting = `<p class="sum-extra"><strong>${euro(P.inrichtingCent)}</strong> eenmalig voor de inrichting</p>`;
+  const lijst = (titel) => `<p class="incl-title">${titel}</p><ul class="incl">${INBEGREPEN.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+
+  /** Alle prijsweergaven buiten de uitkomst zelf komen uit dit ene overzicht. */
+  function weergave(u) {
+    const prijs = u.prijs && euro(u.prijs.maand);
+    const n = u.woningen && woningenTekst(u.woningen);
+    switch (u.status) {
+      case 'leeg': return {
+        kop: `Tarieven ${P.jaar}`, groot: `<small>vanaf</small> ${euro(VANAF)}<span class="per">/ maand</span>`, sub: 'Voor de hele VvE, incl. btw',
+        onder: inrichting + lijst('Dit zit erin') + `<p class="sum-voorwaarden">Vaste tarieven voor één woongebouw met ${BEREIK} woningen, een reguliere administratie en gemiddeld maximaal ${P.maxFacturen} inkoopfacturen per maand.</p>`,
+        mini: ['Hele VvE, incl. btw', `Vanaf ${euro(VANAF)} per maand`], balk: ['Hele VvE · incl. btw', `Vanaf ${euro(VANAF)}`], knop: 'Bereken prijs',
+      };
+      case 'richtprijs': return {
+        kop: `Richtprijs bij ${n}`, groot: `${prijs}<span class="per">/ maand</span>`, sub: 'Voor de hele VvE, incl. btw',
+        onder: `${inrichting}<p class="sum-voorwaarden sum-eerst">Beantwoord alle vragen om te zien of dit tarief bij jullie past.</p>${lijst('Dit zit erin')}`,
+        mini: [`Richtprijs bij ${n}, incl. btw`, `${prijs} per maand · ${euro(P.inrichtingCent)} eenmalig`], balk: ['Richtprijs · incl. btw', `${prijs} / maand`], knop: 'Verder',
+      };
+      case 'standaard': return {
+        kop: `Jullie prijs bij ${n}`, groot: `${prijs}<span class="per">/ maand</span>`, sub: `Voor de hele VvE, incl. btw. Tarieven ${P.jaar}`,
+        onder: inrichting + lijst('Dit zit erin'), cta: 'btn-amber', balk: ['Jullie prijs · incl. btw', `${prijs} / maand`], knop: 'Naar uitkomst',
+      };
+      case 'herstart': return {
+        kop: 'Jullie VvE activeren', groot: u.vanaf ? `<small>vanaf</small> ${euro(u.vanaf)}` : 'Eerst samen kijken', tekst: !u.vanaf, sub: u.vanaf ? 'Per traject, incl. btw. Na een intake krijgen jullie een voorstel.' : 'De juridische situatie is nog niet duidelijk.',
+        onder: '', cta: 'btn-ink', mini: ['Jullie VvE activeren', u.vanaf ? `Vanaf ${euro(u.vanaf)} per traject` : 'Eerst samen kijken'], balk: ['VvE activeren', u.vanaf ? `Vanaf ${euro(u.vanaf)}` : 'In gesprek'], knop: 'Naar uitkomst',
+      };
+      case 'nieuw': return {
+        kop: 'Voor jullie nieuwe VvE', groot: 'Startgesprek', tekst: true, sub: 'Daarna krijgen jullie een voorstel met de prijs.',
+        onder: '', cta: 'btn-ink', mini: ['Voor jullie nieuwe VvE', 'Begin met een startgesprek'], balk: ['Nieuwe VvE', 'Startgesprek'], knop: 'Naar uitkomst',
+      };
+      case 'maatwerk': return {
+        kop: 'Voor jullie VvE', groot: 'Voorstel op maat', tekst: true, sub: 'We bespreken eerst wat er nodig is.',
+        onder: lijst('Dit kunnen we verzorgen'), cta: 'btn-ink', mini: ['Voor jullie VvE', 'Voorstel op maat'], balk: ['Voor jullie VvE', 'Op maat'], knop: 'Naar uitkomst',
+      };
+      default: return {
+        kop: 'Voor jullie VvE', groot: 'Nog te controleren', tekst: true, sub: 'Zodra alles bekend is, zie je of het vaste tarief past.',
+        onder: '', cta: 'btn-ink', mini: ['Voor jullie VvE', 'Nog te controleren'], balk: ['Voor jullie VvE', 'Bijna klaar'], knop: 'Naar uitkomst',
+      };
+    }
   }
   function tekenSamenvatting() {
-    const s = stand();
-    const metPrijs = s === 'basis' || s === 'standaard';
-    if (asideStand && s !== asideStand && scherm !== 'uitkomst') {
-      meld(s === 'maatwerk' ? 'Voor deze situatie maken we een voorstel op maat.' : `Basispakket: ${prijsRegel}.`);
-    }
-    if (s !== asideStand) {
-      asideStand = s;
-      const kop = { basis: 'Basispakket', standaard: 'Jullie prijsindicatie', maatwerk: 'Voor jullie VvE', controleren: 'Voor jullie VvE' }[s];
-      aside.dataset.stand = s;
-      aside.innerHTML = `<div class="sum-top"><h3 class="summary-label" id="sum-titel">${kop}</h3>
-        ${metPrijs
-          ? `<p class="price">${euro(P.maandCent)}<span class="per">/ maand</span></p><p class="tax-note">Voor de hele VvE, incl. btw</p><p class="sum-extra"><strong>${euro(P.inrichtingCent)}</strong> eenmalig voor de inrichting</p>`
-          : `<p class="price op-maat">${s === 'maatwerk' ? 'Voorstel op maat' : 'Nog te controleren'}</p><p class="tax-note">${s === 'maatwerk' ? 'We bespreken eerst wat er nodig is.' : 'Zodra alles bekend is, zie je of het basispakket past.'}</p>`}</div>
-        ${s === 'controleren' ? '' : `<p class="incl-title">${s === 'maatwerk' ? 'Dit kunnen we verzorgen' : 'Dit zit erin'}</p><ul class="incl">${INBEGREPEN.map((i) => `<li>${i}</li>`).join('')}</ul>`}
-        ${s === 'basis' ? `<p class="sum-voorwaarden">Voor één woongebouw met ${P.minRechten} t/m ${P.maxRechten} appartementsrechten, een reguliere administratie en gemiddeld maximaal ${P.maxFacturen} inkoopfacturen per maand.</p>` : ''}
-        ${s === 'basis' ? '' : `<button class="btn ${s === 'standaard' ? 'btn-amber' : 'btn-ink'} btn-block" type="button" data-aanvraag>${ctaTekst(s)}</button>`}`;
+    const u = stand();
+    const v = weergave(u);
+    const sleutel = JSON.stringify([u.status, u.woningen, u.vanaf]);
+    if (sleutel !== asideStand) {
+      if (asideStand && scherm !== 'uitkomst' && v.mini) meld(`${v.mini.join(': ')}.`);
+      asideStand = sleutel;
+      aside.dataset.stand = u.status;
+      aside.innerHTML = `<div class="sum-top"><h3 class="summary-label" id="sum-titel">${v.kop}</h3>
+        <p class="price${v.tekst ? ' op-maat' : ''}">${v.groot}</p><p class="tax-note">${v.sub}</p></div>
+        ${v.onder}${v.cta ? `<button class="btn ${v.cta} btn-block" type="button" data-aanvraag>${ctaTekst(u.status)}</button>` : ''}`;
     }
     const mini = root.querySelector('.calc-mini');
-    if (mini) mini.innerHTML = metPrijs ? `<span>Basispakket, hele VvE</span><strong>${prijsRegel}</strong>` : '<span>Voor jullie VvE</span><strong>Voorstel op maat</strong>';
-    balk.querySelector('[data-balk-label]').textContent = { basis: 'Hele VvE · incl. btw', standaard: 'Jullie indicatie · incl. btw', maatwerk: 'Voor jullie VvE', controleren: 'Voor jullie VvE' }[s];
-    balk.querySelector('[data-balk-prijs]').textContent = metPrijs ? `${euro(P.maandCent)} / maand` : s === 'maatwerk' ? 'Op maat' : 'Bijna klaar';
-    balk.querySelector('[data-balk-knop]').textContent = s === 'basis' ? 'Bereken prijs' : 'Naar uitkomst';
+    if (mini) mini.innerHTML = `<span>${v.mini[0]}</span><strong>${v.mini[1]}</strong>`;
+    balk.querySelector('[data-balk-label]').textContent = v.balk[0];
+    balk.querySelector('[data-balk-prijs]').textContent = v.balk[1];
+    balk.querySelector('[data-balk-knop]').textContent = scherm === 'uitkomst' ? 'Naar uitkomst' : v.knop === 'Naar uitkomst' ? 'Verder' : v.knop;
   }
 
   // ---- Bediening ----
-  function zetRechten() {
-    const veld = root.querySelector('#rechten');
+  function zetWoningen() {
+    const veld = root.querySelector('#woningen');
     if (!veld) return;
-    const n = leesAantal(a.rechten);
-    veld.disabled = a.rechtenOnbekend;
-    root.querySelector('.stepper').classList.toggle('uit', a.rechtenOnbekend);
-    root.querySelector('[data-stap="-1"]').disabled = a.rechtenOnbekend || n === null || n <= 1;
-    root.querySelector('[data-stap="1"]').disabled = a.rechtenOnbekend;
+    const n = leesAantal(a.woningen);
+    veld.disabled = a.woningenOnbekend;
+    root.querySelector('.stepper').classList.toggle('uit', a.woningenOnbekend);
+    root.querySelector('[data-stap="-1"]').disabled = a.woningenOnbekend || n === null || n <= 1;
+    root.querySelector('[data-stap="1"]').disabled = a.woningenOnbekend;
   }
   function gewijzigd(veld) {
     const vak = root.querySelector(`[data-veld="${veld}"]`);
@@ -164,11 +195,11 @@ export function startPrijs({ root, aside, balk, openAanvraag }) {
   }
 
   root.addEventListener('input', (e) => {
-    if (e.target.id === 'rechten') { a.rechten = e.target.value; zetRechten(); gewijzigd('rechten'); }
+    if (e.target.id === 'woningen') { a.woningen = e.target.value; zetWoningen(); gewijzigd('woningen'); }
   });
   root.addEventListener('change', (e) => {
     const { id, name, value, checked } = e.target;
-    if (id === 'rechten-onbekend') { a.rechtenOnbekend = checked; zetRechten(); gewijzigd('rechten'); }
+    if (id === 'woningen-onbekend') { a.woningenOnbekend = checked; zetWoningen(); gewijzigd('woningen'); }
     else if (name === 'bijzonder') {
       a.bijzonder = wisselBijzonder(a.bijzonder, value, checked);
       root.querySelectorAll('[name=bijzonder]').forEach((i) => { i.checked = a.bijzonder.includes(i.value); });
@@ -184,24 +215,29 @@ export function startPrijs({ root, aside, balk, openAanvraag }) {
     if (u.status === 'onvolledig') { ga(u.stap); return toonFouten(root, u.fouten); }
     return ga('uitkomst');
   });
-  root.addEventListener('click', (e) => {
+  root.addEventListener('click', async (e) => {
     const k = e.target.closest('button');
     if (!k) return;
     const d = k.dataset;
     if (d.stap) {
-      const n = leesAantal(a.rechten) ?? 0;
-      a.rechten = String(Math.max(1, n + Number(d.stap)));
-      root.querySelector('#rechten').value = a.rechten;
-      zetRechten(); gewijzigd('rechten'); meld(`${a.rechten} appartementsrechten`);
+      const n = leesAantal(a.woningen);
+      a.woningen = String(n === null ? P.minWoningen : Math.max(1, n + Number(d.stap)));
+      root.querySelector('#woningen').value = a.woningen;
+      zetWoningen(); gewijzigd('woningen');
+      meld(`${woningenTekst(Number(a.woningen))}. ${weergave(stand()).mini.join(': ')}.`);
     } else if (d.naar) ga(Number(d.naar), d.focus);
     else if ('vorige' in d) ga(scherm - 1);
     else if ('uitkomst' in d) ga('uitkomst');
     else if ('opnieuw' in d) { a = leegPrijs(); ga(1); }
     else if ('print' in d) printPrijs(a, beoordeel(a));
     else if ('aanvraag' in d) openAanvraag();
+    else if ('kopieer' in d) {
+      const gelukt = await kopieer(root.querySelector('#prijs-tekst'));
+      k.nextElementSibling.textContent = gelukt ? 'De tekst is gekopieerd.' : 'Kopiëren lukt hier niet. De tekst is geselecteerd, zodat je die zelf kunt kopiëren.';
+    }
   });
   aside.addEventListener('click', (e) => { if (e.target.closest('[data-aanvraag]')) openAanvraag(); });
 
   teken(false);
-  return { antwoorden: () => structuredClone(a), status: () => beoordeel(a).status };
+  return { antwoorden: () => structuredClone(a), uitkomst: () => beoordeel(a) };
 }

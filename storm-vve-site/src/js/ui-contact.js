@@ -1,5 +1,6 @@
-import { BASISTEKST, deelbareRegels, mailLink, wisselRegel } from './aanvraag.js';
+import { AANVRAAG_ANDERS, AANVRAAG_TITEL, ONDERWERP, ONDERWERP_ANDERS, basisTekst, deelbareRegels, mailLink, wisselRegel } from './aanvraag.js';
 import { esc } from './format.js';
+import { leegPrijs } from './prijs.js';
 import { kopieer, sluitbaar } from './ui.js';
 
 /** Native dialogen: Escape, focus binnen het venster en herstel van de focus zitten er al in. */
@@ -11,6 +12,7 @@ export function startContact({ calculator }) {
   const status = aanvraag.querySelector('[data-status]');
   let vorige = null; // antwoorden waarop het huidige concept is gebaseerd
   let regels = [];
+  let onderwerp = ONDERWERP_ANDERS;
   let terug = null;
 
   const open = (d) => { terug ??= document.activeElement; d.showModal(); d.scrollTop = 0; };
@@ -28,19 +30,23 @@ export function startContact({ calculator }) {
     open(kennis);
   }
 
-  const zetLink = () => { mail.href = mailLink('Voorstel VvE-administratie', tekst.value); };
+  const zetLink = () => { mail.href = mailLink(onderwerp, tekst.value); };
 
-  function openAanvraag() {
-    const a = calculator().antwoorden();
-    const s = calculator().status();
-    const sleutel = JSON.stringify(a);
+  /** losse: een vaste route buiten de calculator om. Dan gaan er geen calculatorantwoorden mee. */
+  function openAanvraag({ losse = null } = {}) {
+    const a = losse ? leegPrijs() : calculator().antwoorden();
+    const u = losse ? { status: losse } : calculator().uitkomst();
+    const s = u.status;
+    const sleutel = JSON.stringify([losse, a]);
     if (sleutel !== vorige) {
       vorige = sleutel;
-      regels = deelbareRegels(a, s);
-      tekst.value = BASISTEKST;
+      regels = deelbareRegels(a, u);
+      tekst.value = basisTekst(s);
       aanvraag.querySelector('[data-regels]').innerHTML = regels.map((r) => `<label class="vink"><input type="checkbox" value="${r.id}">${esc(r.regel)}</label>`).join('');
     }
-    aanvraag.querySelector('h2').textContent = s === 'standaard' ? 'Vraag een voorstel aan' : 'Bespreek jullie situatie';
+    aanvraag.querySelector('h2').textContent = AANVRAAG_TITEL[s] ?? AANVRAAG_ANDERS;
+    aanvraag.querySelector('legend').textContent = losse ? 'Meesturen' : 'Overnemen uit de calculator';
+    onderwerp = ONDERWERP[s] ?? ONDERWERP_ANDERS;
     status.textContent = '';
     zetLink();
     open(aanvraag);
@@ -64,10 +70,11 @@ export function startContact({ calculator }) {
   aanvraag.querySelector('[data-wissel]').addEventListener('click', () => { openKennismaking(); aanvraag.close(); });
 
   document.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-open=kennismaking]');
+    const k = e.target.closest('[data-open]');
     if (!k || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    openKennismaking();
+    if (k.dataset.open === 'herstart') openAanvraag({ losse: 'herstart' });
+    else openKennismaking();
   });
   return { openKennismaking, openAanvraag };
 }

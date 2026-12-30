@@ -1,14 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { euro, leesAantal, leesBedrag, deelAfgerond } from '../src/js/format.js';
-import { leegPrijs, beoordeel, bereken, wisselBijzonder, afwijkingen } from '../src/js/prijs.js';
-import { CHECK, telCheck, tellingTekst, kop, tekstSamenvatting, GEEN_BOEKJAAR } from '../src/js/check.js';
+import { BIJZONDER, leegPrijs, beoordeel, bereken, tekstUitkomst, tussenstand, wisselBijzonder, afwijkingen } from '../src/js/prijs.js';
+import { CHECK, telCheck, tellingTekst, kop, tekstSamenvatting, herstartHulp, GEEN_BOEKJAAR } from '../src/js/check.js';
+import { CONFIG } from '../src/js/config.js';
+import { TARIEF } from './tarief.mjs';
 import { leesInvoer, berekenReservering } from '../src/js/onderhoud.js';
-import { BASISTEKST, deelbareRegels, wisselRegel, mailLink } from '../src/js/aanvraag.js';
+import { basisTekst, deelbareRegels, wisselRegel, mailLink } from '../src/js/aanvraag.js';
 
 const nb = (s) => s.replaceAll('\u00a0', ' ');
 const regulier = (extra = {}) => ({
-  ...leegPrijs(), rechten: '6', gebouw: 'een', facturen: 'standaard', bestuur: 'ja', rekeningen: 'ja', jaarrekening: 'ja', bijzonder: ['geen'], ...extra,
+  ...leegPrijs(), woningen: '6', gebouw: 'een', extra: 'nee', situatie: 'actief', facturen: 'standaard', bestuur: 'ja', rekeningen: 'ja', jaarrekening: 'ja', bijzonder: ['geen'], ...extra,
 });
 
 test('bedragen in Nederlandse notatie', () => {
@@ -20,37 +22,51 @@ test('bedragen in Nederlandse notatie', () => {
   assert.equal(deelAfgerond(5, 2), 3);
 });
 
-test('gemiddelden en jaartotalen voor 4 t/m 8 rechten', () => {
-  const verwacht = { 4: '€ 24,75', 5: '€ 19,80', 6: '€ 16,50', 7: '€ 14,14', 8: '€ 12,38' };
-  for (const [n, bedrag] of Object.entries(verwacht)) {
-    const u = beoordeel(regulier({ rechten: n }));
-    assert.equal(u.status, 'standaard');
-    assert.equal(nb(euro(u.prijs.perRecht, true)), bedrag);
-    assert.equal(nb(euro(u.prijs.maand)), '€ 99');
-    assert.equal(nb(euro(u.prijs.inrichting)), '€ 295');
-    assert.equal(nb(euro(u.prijs.jaar)), '€ 1.188');
-    assert.equal(nb(euro(u.prijs.eersteJaar)), '€ 1.483');
+test('tarieven 2027: elke rij van de prijslijst', () => {
+  assert.equal(TARIEF.length, 19);
+  for (const [n, maand, jaar, eerste] of TARIEF) {
+    const u = beoordeel(regulier({ woningen: String(n) }));
+    assert.equal(u.status, 'standaard', n);
+    assert.equal(u.tariefversie, 'vve-2027');
+    assert.deepEqual([u.prijs.maand, u.prijs.jaar, u.prijs.eersteJaar, u.prijs.inrichting], [maand * 100, jaar * 100, eerste * 100, 19500], `${n} woningen`);
   }
-  assert.equal(bereken(7).jaar, 12 * 9900, 'jaartotaal komt uit het VvE-totaal, niet uit het afgeronde gemiddelde');
+  for (const n of [0, 1, 21, 2.5, -2, '6', null]) assert.equal(bereken(n), null, String(n));
+  assert.equal(Object.keys(CONFIG.prijs.maandCent).length, 19);
 });
 
-test('ongeldige aantallen geven een fout en geen prijs', () => {
-  for (const r of ['', ' ', '0', '-1', '−1', '4,5', '4.5', '1e2', 'zes', '99999999999999999999', '+4']) {
-    const u = beoordeel(regulier({ rechten: r }));
+test('gemiddelde per woning wordt alleen bij weergave afgerond', () => {
+  const verwacht = { 2: '€ 24,50', 3: '€ 16,33', 6: '€ 11,50', 7: '€ 10,71', 8: '€ 9,88', 11: '€ 8,45', 20: '€ 6,45' };
+  for (const [n, bedrag] of Object.entries(verwacht)) assert.equal(nb(euro(bereken(Number(n)).perWoning, true)), bedrag);
+  assert.notEqual(3 * bereken(3).perWoning, bereken(3).maand);
+  assert.equal(bereken(3).jaar, 58800);
+});
+
+test('standaardresultaat bij zes woningen, letterlijk', () => {
+  const a = regulier();
+  const t = nb(tekstUitkomst(a, beoordeel(a), '1 januari 2027'));
+  assert.ok(t.includes('Voor jullie VvE rekenen we € 69 per maand, inclusief btw. De inrichting kost eenmalig € 195. Bij gelijke verdeling komt de maandprijs neer op € 11,50 per woning. De werkelijke verdeling volgt uit jullie splitsingsstukken.'));
+  assert.ok(t.includes('Twaalf maanden administratie kosten € 828. Inclusief de eenmalige inrichting is dat € 1.023 in de eerste twaalf maanden.'));
+  assert.doesNotMatch(t, /ALV|analyse|€ 149|€ 495/, 'geen voorgeselecteerde extra’s');
+});
+
+test('ongeldige aantallen geven een gerichte fout en geen prijs', () => {
+  for (const [r, melding] of [['', /Vul het aantal woningen in/], [' ', /Vul het aantal/], ['0', /Nul woningen/], ['-1', /negatief/], ['−1', /negatief/], ['2,5', /hele woningen/], ['4.5', /hele woningen/], ['1e2', /cijfers/], ['zes', /cijfers/], ['99999999999999999999', /cijfers/], ['+4', /cijfers/]]) {
+    const u = beoordeel(regulier({ woningen: r }));
     assert.equal(u.status, 'onvolledig', r);
-    assert.ok(u.fouten.rechten, r);
+    assert.match(u.fouten.woningen, melding, r);
     assert.equal(u.prijs, undefined);
+    assert.equal(tussenstand(regulier({ woningen: r })).status, 'leeg', r);
   }
   assert.equal(leesAantal('6'), 6);
 });
 
 test('bekende afwijkingen leiden tot maatwerk met reden en zonder prijs', () => {
   const gevallen = [
-    [{ rechten: '3' }, /3 appartementsrechten/], [{ rechten: '9' }, /9 appartementsrechten/], [{ rechten: '1' }, /1 appartementsrecht\./],
+    [{ woningen: '1' }, /één woning/], [{ woningen: '21' }, /telt 21 woningen/], [{ extra: 'ja' }, /eigen appartementsrecht/],
     [{ facturen: 'meer' }, /meer dan 10/], [{ gebouw: 'meerdere' }, /meerdere gebouwen/], [{ gebouw: 'gemengd' }, /bedrijfsruimtes/],
     [{ gebouw: 'ondersplitsing' }, /ondersplitsing/], [{ bestuur: 'nee' }, /bestuur/], [{ rekeningen: 'nee' }, /spaarrekening/],
     [{ jaarrekening: 'nee' }, /jaarrekening/], [{ bijzonder: ['achterstand'] }, /achterstallige/], [{ bijzonder: ['geschil'] }, /geschil/],
-    [{ bijzonder: ['verdeling'] }, /verdeeld/], [{ bijzonder: ['anders'] }, /andere/],
+    [{ bijzonder: ['verdeling'] }, /verdeeld/], [{ bijzonder: ['verbruik'] }, /verbruik/], [{ bijzonder: ['woonrechten'] }, /woonrechten/], [{ bijzonder: ['anders'] }, /andere/],
   ];
   for (const [extra, reden] of gevallen) {
     const u = beoordeel(regulier(extra));
@@ -58,12 +74,59 @@ test('bekende afwijkingen leiden tot maatwerk met reden en zonder prijs', () => 
     assert.equal(u.redenen.length, 1);
     assert.match(u.redenen[0], reden);
     assert.equal(u.prijs, undefined);
+    assert.equal(u.vraagHerstart, extra.bestuur === 'nee');
+    assert.equal(tussenstand(regulier(extra)).status, 'maatwerk');
   }
+});
+
+test('grensgevallen uit de opdracht', () => {
+  const st = (extra) => beoordeel(regulier(extra));
+  const gevallen = [
+    [{ woningen: '2', extra: 'ja' }, 'maatwerk'], [{ woningen: '2', extra: 'nee' }, 'standaard', 4900], [{ woningen: '4', gebouw: 'gemengd' }, 'maatwerk'],
+    [{ woningen: '6', bijzonder: ['uitzondering'] }, 'standaard', 6900], [{ woningen: '8', facturen: 'standaard' }, 'standaard', 7900], [{ woningen: '8', facturen: 'meer' }, 'maatwerk'],
+    [{ woningen: '9', bijzonder: ['achterstand'] }, 'maatwerk'], [{ woningen: '10', bijzonder: ['verbruik'] }, 'maatwerk'],
+    [{ woningen: '11' }, 'standaard', 9300], [{ woningen: '15' }, 'standaard', 10900], [{ woningen: '20' }, 'standaard', 12900], [{ woningen: '21' }, 'maatwerk'],
+  ];
+  for (const [extra, status, maand] of gevallen) {
+    const u = st(extra);
+    assert.equal(u.status, status, JSON.stringify(extra));
+    assert.equal(u.prijs?.maand, maand, JSON.stringify(extra));
+  }
+  assert.equal(st({ woningen: '9', extra: 'ja', facturen: 'meer', bijzonder: ['achterstand', 'geschil'] }).redenen.length, 4, 'alle redenen');
+});
+
+test('nieuw, slapend en onbekend zijn drie verschillende routes', () => {
+  const nieuw = beoordeel(regulier({ situatie: 'nieuw', rekeningen: 'nee', bestuur: 'nee', jaarrekening: 'nieuw' }));
+  assert.equal(nieuw.status, 'nieuw');
+  assert.deepEqual(nieuw.redenen, [], 'een nieuwe VvE heeft geen achterstand');
+  assert.equal(beoordeel(regulier({ jaarrekening: 'nieuw' })).status, 'nieuw');
+  assert.equal(beoordeel(regulier({ situatie: 'onbekend' })).status, 'controleren');
+  const a = regulier({ situatie: 'inactief', bestuur: 'nee', jaarrekening: 'nee', bijzonder: ['achterstand'] });
+  const stil = beoordeel(a);
+  assert.deepEqual([stil.status, stil.vanaf, stil.prijs], ['herstart', 49500, undefined]);
+  assert.match(stil.redenen.join(), /achterstallige/);
+  const t = nb(tekstUitkomst(a, stil, 'vandaag'));
+  assert.match(t, /Vanaf € 495/);
+  assert.doesNotMatch(t, /€ 690|€ 195|€ 69\b/, 'inrichting en activering worden niet opgeteld');
+  for (const x of [{ gebouw: 'onbekend' }, { extra: 'onbekend' }, { woningenOnbekend: true }, { woningen: '1' }]) {
+    const u = beoordeel(regulier({ situatie: 'inactief', ...x }));
+    assert.deepEqual([u.status, u.eerstBeoordelen, u.vanaf], ['herstart', true, undefined]);
+    assert.doesNotMatch(tekstUitkomst(regulier(), u, ''), /€/);
+  }
+  assert.equal(beoordeel(regulier({ bestuur: 'nee' })).status, 'maatwerk', 'alleen geen bestuur is niet slapend');
+});
+
+test('tussenstand: richtprijs zodra het aantal bekend is', () => {
+  assert.equal(tussenstand(leegPrijs()).status, 'leeg');
+  const u = tussenstand({ ...leegPrijs(), woningen: '6' });
+  assert.deepEqual([u.status, u.prijs.maand], ['richtprijs', 6900]);
+  assert.equal(tussenstand({ ...leegPrijs(), woningen: '6', gebouw: 'onbekend' }).status, 'controleren');
+  assert.equal(tussenstand({ ...leegPrijs(), woningen: '6', situatie: 'inactief' }).prijs, undefined);
 });
 
 test('alleen onbekend geeft controleren met tip', () => {
   for (const extra of [
-    { rechtenOnbekend: true, rechten: '' }, { gebouw: 'onbekend' }, { facturen: 'onbekend' }, { bestuur: 'onbekend' },
+    { woningenOnbekend: true, woningen: '' }, { gebouw: 'onbekend' }, { extra: 'onbekend' }, { situatie: 'onbekend' }, { facturen: 'onbekend' }, { bestuur: 'onbekend' },
     { rekeningen: 'onbekend' }, { jaarrekening: 'onbekend' }, { bijzonder: ['onbekend'] },
   ]) {
     const u = beoordeel(regulier(extra));
@@ -75,7 +138,7 @@ test('alleen onbekend geeft controleren met tip', () => {
 });
 
 test('afwijking gaat voor onbekend en open vragen blijven zichtbaar', () => {
-  const u = beoordeel(regulier({ rechten: '9', facturen: 'onbekend' }));
+  const u = beoordeel(regulier({ woningen: '21', facturen: 'onbekend' }));
   assert.equal(u.status, 'maatwerk');
   assert.equal(u.open.length, 1);
 });
@@ -91,6 +154,7 @@ test('exclusieve bijzonderheden', () => {
   assert.deepEqual(wisselBijzonder(['achterstand', 'geschil'], 'geen', true), ['geen']);
   assert.deepEqual(wisselBijzonder(['geen'], 'geschil', true), ['geschil']);
   assert.deepEqual(wisselBijzonder(['onbekend'], 'geen', true), ['geen']);
+  for (const k of Object.keys(BIJZONDER).filter((x) => !BIJZONDER[x].exclusief)) for (const e of ['geen', 'onbekend']) assert.deepEqual(wisselBijzonder([e], k, true), [k]);
   assert.deepEqual(wisselBijzonder(['geschil', 'verdeling'], 'geschil', false), ['verdeling']);
 });
 
@@ -130,6 +194,16 @@ test('check: volgorde nee, deels, onbekend buiten vraag 1 en 5', () => {
   const a = alle('ja'); a[3] = 'onbekend'; a[7] = 'deels'; a[5] = 'nee';
   assert.deepEqual(telCheck(a).stappen, [6, 8, 4]);
 });
+test('check: hulp bij herstart staat los van de telling', () => {
+  const nee = alle('nee');
+  assert.equal(herstartHulp(nee).soort, 'verwijzing');
+  assert.equal(herstartHulp(alle('onbekend')), null);
+  for (const i of [0, 5]) { const a = alle('ja'); a[i] = 'nee'; assert.equal(herstartHulp(a), null, 'één nee bewijst niets'); }
+  assert.equal(herstartHulp(alle('ja'), true).soort, 'advies');
+  assert.match(tekstSamenvatting(nee, 'vandaag'), /LIGT JULLIE VVE STIL/);
+  assert.match(tekstSamenvatting(alle('ja'), 'vandaag', true), /8 op orde[\s\S]*ZO BEGIN JE OPNIEUW/);
+  assert.doesNotMatch(tekstSamenvatting(alle('ja'), 'vandaag'), /STIL/);
+});
 test('check: onvolledig geeft geen telling', () => assert.equal(telCheck([...alle('ja').slice(1), null]), null));
 
 test('alle combinaties: telling klopt, stappen uniek en nooit een positief antwoord', () => {
@@ -163,15 +237,16 @@ test('onderhoud: lager, gelijk en hoger dan de referentie', () => {
 
 test('aanvraag: deelt niets gevoeligs en respecteert eigen tekst', () => {
   const a = regulier({ bijzonder: ['geschil'], rekeningen: 'nee', jaarrekening: 'nee' });
-  const regels = deelbareRegels(a, 'maatwerk');
-  assert.deepEqual(regels.map((r) => r.id), ['rechten', 'facturen', 'dienst']);
+  const regels = deelbareRegels(a, beoordeel(a));
+  assert.deepEqual(regels.map((r) => r.id), ['woningen', 'facturen', 'dienst']);
   assert.doesNotMatch(JSON.stringify(regels), /geschil|rekening|sluit/i);
-  assert.doesNotMatch(BASISTEKST, /\d/);
-  let t = BASISTEKST.replace('Hallo,', 'Dag Storm,');
+  for (const x of ['standaard', 'herstart', 'nieuw', 'maatwerk']) assert.doesNotMatch(basisTekst(x), /\d/);
+  assert.equal(nb(deelbareRegels(regulier(), beoordeel(regulier())).at(-1).regel), 'Prijsindicatie 2027: € 69 per maand en € 195 eenmalig, inclusief btw');
+  let t = basisTekst('maatwerk').replace('Hallo,', 'Dag Storm,');
   const begin = t;
   for (const r of regels) t = wisselRegel(t, r.regel, true);
   assert.match(t, /^Dag Storm,/);
-  assert.match(t, /rechten: 6\nInkoopfacturen per maand: 0 t\/m 10\nGewenste/);
+  assert.match(t, /woningen: 6\nInkoopfacturen per maand: 0 t\/m 10\nGewenste/);
   for (const r of regels) t = wisselRegel(t, r.regel, false);
   assert.equal(t, begin);
   assert.match(mailLink('A & B', 'één\ntwee'), /subject=A%20%26%20B&body=%C3%A9%C3%A9n%0D%0Atwee$/);

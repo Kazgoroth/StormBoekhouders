@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CT, PT, bestaat, check, controleerConsole, focusIn, ja8, open, optie, p, prijs, stappen, tekst, telling, url, vakFoto } from './hulp.mjs';
+import { CT, PT, bestaat, check, controleerConsole, focusIn, ja8, nepPrint, open, optie, p, prijs, stappen, tekst, telling, url, vakFoto } from './hulp.mjs';
 
 test('check: alles ja, onbekend en nee', async () => {
   await open(); await check(ja8);
@@ -10,6 +10,21 @@ test('check: alles ja, onbekend en nee', async () => {
   await p.klik(`${CT} [data-opnieuw]`); await check(Array(8).fill('nee'));
   assert.equal(await telling(), '0,8,0'); assert.equal(await stappen(), '1,5,4');
   assert.equal(await p.js("document.querySelectorAll('.onderwerpen .actie').length"), 8);
+});
+
+test('check: hulp bij herstart zonder de score te veranderen', async () => {
+  const hulp = () => p.js("document.querySelector('[data-hulp]')?.dataset.hulp ?? ''");
+  const versie = () => p.js("document.querySelector('#check-tekst').value");
+  await open(); await nepPrint(); await check(Array(8).fill('nee'));
+  assert.equal(await hulp(), 'verwijzing'); assert.equal(await telling(), '0,8,0'); assert.match(await versie(), /LIGT JULLIE VVE STIL/);
+  await vakFoto('desktop-check-herstart', CT);
+  await p.klik(`${CT} [data-naar="0"]`); await optie('check', 'ja'); await p.klik(`${CT} [type=submit]`);
+  assert.equal(await hulp(), '', 'advies verdwijnt na herstel'); assert.equal(await telling(), '1,7,0'); assert.doesNotMatch(await versie(), /STIL/);
+  await p.klik(`${CT} [name=stil]`);
+  assert.equal(await hulp(), 'advies'); assert.equal(await telling(), '1,7,0'); assert.match(await versie(), /ZO BEGIN JE OPNIEUW/);
+  await p.klik(`${CT} [data-print]`); assert.match(await p.js("document.querySelector('#afdruk').textContent"), /Zo begin je opnieuw/);
+  await p.ga(url); assert.equal(await p.js("document.querySelectorAll('.telling,[name=stil]:checked').length"), 0, 'weg na herladen');
+  await p.klik(`${CT} [name=stil]`); await check(ja8); assert.equal(await hulp(), 'advies'); assert.equal(await telling(), '8,0,0');
 });
 
 test('check: volgorde, aanpassen, eerste boekjaar en foutmelding', async () => {
@@ -48,11 +63,11 @@ test('onderhoud: methode, invoer en drie uitkomsten', async () => {
 
 test('tools blijven gescheiden, niets verlaat de pagina', async () => {
   await open(); p.verzoeken.length = 0;
-  await check(['nee', ...ja8.slice(1)]); await prijs({ rechten: '7', rekeningen: 'nee' });
+  await check(['nee', ...ja8.slice(1)]); await prijs({ woningen: '7', rekeningen: 'nee' });
   await p.klik(`${PT} .acties [data-aanvraag]`);
-  for (const v of ['rechten', 'facturen', 'dienst']) await p.klik(`#dlg-aanvraag [value=${v}]`);
+  for (const v of ['woningen', 'facturen', 'dienst']) await p.klik(`#dlg-aanvraag [value=${v}]`);
   const mail = decodeURIComponent(await p.js("document.querySelector('[data-mail]').href"));
-  assert.match(mail, /^mailto:hello@stormcorp\.nl/); assert.match(mail, /rechten: 7/);
+  assert.match(mail, /^mailto:hello@stormcorp\.nl/); assert.match(mail, /woningen: 7/);
   assert.doesNotMatch(mail, /spaarrekening|geschil|bevoegd|check/i);
   await p.toets('Escape');
   await p.klik(`${PT} [data-opnieuw]`); assert.equal(await telling(), '7,1,0', 'reset prijs laat check staan');
