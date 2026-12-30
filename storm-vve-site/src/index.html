@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VvE-administratie voor kleine VvE’s | Storm Boekhouders</title>
-<meta name="description" content="Bekijk wat de administratie van jullie VvE kost. Bereken de prijs, doe de gratis VvE-check en ontdek wat Storm voor jullie bestuur regelt.">
+<title>VvE-administratie vanaf {{min}} woningen | Storm Boekhouders</title>
+<meta name="description" content="Besteed de administratie van jullie kleine VvE uit vanaf {{vanaf}} per maand incl. btw. Voor Rotterdam, Capelle en omgeving. Bereken de prijs of doe de gratis check.">
 {{robots}}<link rel="canonical" href="{{url}}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Storm Boekhouders">
-<meta property="og:title" content="VvE-administratie voor kleine VvE’s | Storm Boekhouders">
-<meta property="og:description" content="Bekijk wat de administratie van jullie VvE kost. Bereken de prijs, doe de gratis VvE-check en ontdek wat Storm voor jullie bestuur regelt.">
+<meta property="og:title" content="VvE-administratie vanaf {{min}} woningen | Storm Boekhouders">
+<meta property="og:description" content="Besteed de administratie van jullie kleine VvE uit vanaf {{vanaf}} per maand incl. btw. Voor Rotterdam, Capelle en omgeving. Bereken de prijs of doe de gratis check.">
 <meta property="og:url" content="{{url}}">
 <meta property="og:image" content="{{url}}assets/img/vve-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -61,16 +61,17 @@
 <main id="inhoud" tabindex="-1">
   <section class="wrap hero" aria-labelledby="hero-title" data-geen-balk>
     <div class="hero-copy">
-      <p class="eyebrow"><span>Storm VvE</span> Financiële administratie voor kleine VvE’s</p>
+      <p class="eyebrow"><span>Storm VvE</span> Financiële administratie vanaf {{min}} woningen</p>
       <h1 id="hero-title">Jullie VvE. <em>De cijfers op orde.</em></h1>
-      <p class="lead">Wie heeft de bijdrage al betaald? Hoeveel is er gereserveerd voor onderhoud? Wij houden de administratie bij en maken de jaarstukken klaar. Jullie bestuur houdt de regie.</p>
+      <p class="lead">Wie heeft de bijdrage al betaald? Is er straks genoeg geld voor het dak? Wij houden jullie administratie bij, controleren afwijkingen en leggen de cijfers uit. Jullie bestuur houdt de regie.</p>
       <div class="hero-actions">
         <a class="btn btn-amber" href="#prijs">Bereken jullie prijs</a>
         <a class="btn btn-ghost" href="#gezondheidscheck">Doe de gratis VvE-check</a>
       </div>
       <div class="hero-prijs">
-        <p><strong>{{maand}} per maand voor de hele VvE</strong> <span class="punt" aria-hidden="true">·</span> <span>{{inrichting}} eenmalig voor de inrichting</span> <span class="punt" aria-hidden="true">·</span> <span>incl. btw</span></p>
-        <p class="klein">Voor het basispakket met {{min}} t/m {{max}} appartementsrechten. <a href="#prijs">Bekijk de voorwaarden.</a></p>
+        <p><strong>Vanaf {{vanaf}} per maand voor de hele VvE.</strong> Eenmalige inrichting {{inrichting}}. Beide inclusief btw.</p>
+        <p class="klein">Voor {{min}} of 3 woningen met een reguliere administratie. <a href="#tarieven">Bekijk alle tarieven en voorwaarden.</a></p>
+        <p class="klein hero-stil">Ligt jullie VvE stil? <a href="#slapende-vve">Bekijk hoe je opnieuw begint.</a></p>
       </div>
     </div>
     <div class="hero-visual"><img src="assets/img/vve-hero.webp" srcset="assets/img/vve-hero-600.webp 600w, assets/img/vve-hero-800.webp 800w, assets/img/vve-hero.webp 1200w" sizes="(max-width: 700px) 92vw, 620px" alt="" width="1200" height="940" fetchpriority="high"></div>
@@ -78,7 +79,7 @@
 
   <ul class="wrap promises" aria-label="Wat jullie krijgen">
     <li class="promise" data-rv><span class="ico"><svg class="lijn"><use href="#i-kalender"/></svg></span><div><strong>Elke maand inzicht</strong><span>Zie wat ontvangen is en wat nog openstaat.</span></div></li>
-    <li class="promise" data-rv><span class="ico"><svg class="lijn"><use href="#i-persoon"/></svg></span><div><strong>Controle door een medewerker</strong><span>Software verwerkt, een mens beoordeelt wat afwijkt.</span></div></li>
+    <li class="promise" data-rv><span class="ico"><svg class="lijn"><use href="#i-persoon"/></svg></span><div><strong>Controle door een medewerker</strong><span>Software verwerkt, een mens beoordeelt wat afwijkt. <a href="#team">Wie kijkt er mee?</a></span></div></li>
     <li class="promise" data-rv><span class="ico"><svg class="lijn"><use href="#i-stukken"/></svg></span><div><strong>Jaarstukken voor de vergadering</strong><span>Klaar om met de leden te bespreken.</span></div></li>
   </ul>
 
@@ -120,34 +121,41 @@
       </div>
     </div>
 
-    <div class="wie-kop" id="wie-doet-wat" data-rv><h2>Wij de administratie, <em>jullie de regie</em></h2><p class="lead">Je besteedt de financiële administratie uit. De VvE blijft in zelfbeheer en het bestuur neemt de beslissingen.</p></div>
+    <div class="wie-kop" id="wie-doet-wat" data-rv><h2>Wij de administratie, <em>jullie de regie</em></h2><p class="lead">Je besteedt het financiële beheer uit. Verder blijft de VvE in zelfbeheer en neemt het bestuur de beslissingen.</p></div>
     <div class="wie-grid">
       <article class="wie wie-storm" data-rv>
         <h3>Storm verzorgt</h3>
         <ul class="incl">
-          <li>De boekhouding van de VvE</li>
-          <li>Verwerking van aangeleverde facturen en bankmutaties</li>
-          <li>Controle van de bijdragen per appartementsrecht</li>
-          <li>Een seintje bij open posten</li>
-          <li>Het overzicht van de reserves</li>
-          <li>De jaarrekening en conceptbegroting</li>
-          <li>Stukken voor de kascommissie</li>
+          {{inbegrepen}}
         </ul>
       </article>
       <article class="wie wie-bestuur" data-rv>
         <h3>Het bestuur regelt</h3>
         <ul class="incl">
           <li>Aanleveren en goedkeuren van stukken</li>
-          <li>Betaalopdrachten</li>
-          <li>Opvolging van achterstanden</li>
-          <li>Contact met de leden</li>
+          <li>Vrijgeven van betalingen</li>
+          <li>Contact met leden, ook over achterstanden</li>
           <li>De algemene ledenvergadering (ALV)</li>
           <li>Verzekeringen, onderhoud en storingen</li>
         </ul>
-        <p class="wie-noot">De vergadering beslist over de onderwerpen waarvoor zij bevoegd is.</p>
+        <p class="wie-noot"><strong>Lekkage of een kapotte lift?</strong> Neem contact op met jullie bestuur. Storm doet de cijfers en heeft geen storingsdienst.</p>
+        <p class="wie-noot">De ledenvergadering beslist over de onderwerpen waarvoor zij bevoegd is.</p>
       </article>
     </div>
-    <p class="pricing-foot"><strong>Vooraf apart besproken en geoffreerd:</strong> herstel van oude boekjaren, ingewikkelde verdeelsleutels en uitgebreide prognoses. Technisch beheer, incassotrajecten en bouwkundige inspecties horen niet bij het abonnement.</p>
+    <p class="pricing-foot"><strong>Hoort niet bij het pakket:</strong> technisch beheer, een storingsdienst, afhandeling van verzekeringsschade, incassotrajecten, burenconflicten, bouwkundige keuringen en het opstellen van een technisch onderhoudsplan (MJOP). Herstel van oude boekjaren en uitgebreide scenario’s bespreken en offreren we vooraf apart.</p>
+
+    <section class="team" id="team" aria-labelledby="team-title">
+      <div class="team-kop"><h2 id="team-title">Wie kijkt er mee <em>met jullie VvE?</em></h2><p class="lead">Je ziet in het portaal wat er is betaald en wat er nog openstaat. Heb je een vraag over een bedrag? Dan kun je terecht bij iemand die jullie administratie kent.</p></div>
+      <ul class="team-lijst">
+        <li><img src="assets/img/tm-menno-400.webp" alt="Portret van Menno" width="400" height="400" loading="lazy" decoding="async"><div><h3>Menno</h3><p class="team-rol">Dagelijkse administratie en aanspreekpunt</p><p>Menno controleert afwijkingen in betalingen en facturen. Heeft iemand twee maanden vooruitbetaald? Dan zoekt hij uit bij welke maanden de betaling hoort.</p></div></li>
+        <li><img src="assets/img/tm-daniel-400.webp" alt="Portret van Daniel Storm" width="400" height="400" loading="lazy" decoding="async"><div><h3>Daniel Storm</h3><p class="team-rol">Financieel advies</p><p>Daniel bespreekt de jaarcijfers en begroting met het bestuur en helpt inschatten wat groot onderhoud betekent voor de maandbijdrage.</p></div></li>
+        <li><img src="assets/img/tm-terence-400.webp" alt="Portret van Terence Storm" width="400" height="400" loading="lazy" decoding="async"><div><h3>Terence Storm</h3><p class="team-rol">Software en automatisering</p><p>Terence ontwikkelt het portaal waarin bestuur en eigenaren hun eigen financiële informatie terugvinden.</p></div></li>
+      </ul>
+      <div class="team-voet">
+        <div class="team-geval"><p class="label-tag">Fictief voorbeeld</p><p class="kernzin">€ 900 verwacht, € 900 ontvangen. <em>En toch een vraag.</em></p><p>Er kwam precies genoeg geld binnen. Toch mist één bijdrage. Menno controleert de vooruitbetaling en laat het bestuur zien welke post nog openstaat.</p></div>
+        <div class="team-acties"><a class="btn btn-ink" href="{{agenda}}" target="_blank" rel="noopener" data-open="kennismaking">Plan een gratis kennismaking van 30 minuten</a><a class="btn btn-ghost" href="mailto:{{email}}?subject=Financi%C3%ABle%20vraag%20over%20onze%20VvE">Stel een financiële vraag</a></div>
+      </div>
+    </section>
 
     <div class="journey-block" id="overstappen">
       <h2>Overstappen <em>in drie stappen</em></h2>
@@ -195,36 +203,69 @@
   <section class="wrap section section-flush" id="prijs" aria-labelledby="prijs-title" data-geen-balk>
     <div class="section-head" data-rv>
       <h2 id="prijs-title">Eén prijs <em>voor de hele VvE</em></h2>
-      <p class="lead">Het basispakket kost {{maand}} per maand, inclusief btw. In drie korte stappen zie je of het bij jullie past.</p>
+      <p class="lead">Tarieven {{tariefjaar}}: vanaf {{vanaf}} per maand voor {{min}} of 3 woningen, inclusief btw. Vul jullie aantal in en zie meteen een richtprijs.</p>
     </div>
     <div class="calc">
       <div class="wizard" id="prijs-tool">
         <div class="zonder-js">
-          <h3>Past het basispakket bij jullie VvE?</h3>
-          <p>Dit pakket is bedoeld voor VvE’s waarvoor alles hieronder klopt.</p>
+          <h3>Past het vaste tarief bij jullie VvE?</h3>
+          <p>De prijs hangt af van het aantal woningen. Jullie vinden die in de <a href="#tarieven">tarieventabel</a>. De vaste tarieven gelden als alles hieronder klopt.</p>
           <ul class="incl">
-            <li>{{min}} t/m {{max}} appartementsrechten</li>
+            <li>{{min}} t/m {{max}} woningen</li>
+            <li>Geen garages, parkeerplaatsen of bergingen met een eigen appartementsrecht</li>
             <li>Eén woongebouw, zonder ondersplitsing</li>
             <li>Gemiddeld maximaal {{facturen}} inkoopfacturen per maand</li>
             <li>Een actief bestuur met één aanspreekpunt</li>
             <li>Een eigen betaalrekening en spaarrekening</li>
             <li>Een sluitende vorige jaarrekening</li>
-            <li>Geen achterstallige jaren of complexe kostenverdeling</li>
+            <li>Geen achterstallige jaren, complexe kostenverdeling of verrekening van warmte of water per woning</li>
           </ul>
           <p>Klopt er iets niet of twijfel je? Mail ons via <a href="mailto:{{email}}">{{email}}</a>. We maken graag een voorstel op maat.</p>
         </div>
       </div>
       <aside class="summary" id="prijs-samenvatting" aria-labelledby="sum-titel">
         <div class="sum-top">
-          <h3 class="summary-label" id="sum-titel">Basispakket</h3>
-          <p class="price">{{maand}}<span class="per">/ maand</span></p>
+          <h3 class="summary-label" id="sum-titel">Tarieven {{tariefjaar}}</h3>
+          <p class="price"><small>vanaf</small> {{vanaf}}<span class="per">/ maand</span></p>
           <p class="tax-note">Voor de hele VvE, incl. btw</p>
           <p class="sum-extra"><strong>{{inrichting}}</strong> eenmalig voor de inrichting</p>
         </div>
         <p class="incl-title">Dit zit erin</p>
         <ul class="incl">{{inbegrepen}}</ul>
-        <p class="sum-voorwaarden">Voor één woongebouw met {{min}} t/m {{max}} appartementsrechten, een reguliere administratie en gemiddeld maximaal {{facturen}} inkoopfacturen per maand.</p>
+        <p class="sum-voorwaarden">Vaste tarieven voor één woongebouw met {{min}} t/m {{max}} woningen, een reguliere administratie en gemiddeld maximaal {{facturen}} inkoopfacturen per maand.</p>
       </aside>
+    </div>
+
+    <details class="reserve tarieven" id="tarieven">
+      <summary><span><strong>Alle tarieven {{tariefjaar}}</strong><small>Van {{min}} t/m {{max}} woningen, plus de prijzen voor extra werk</small></span><i aria-hidden="true"></i></summary>
+      <div class="tarief-body">
+        <div>
+          <table class="tarief-tabel">
+            <caption>Prijs voor de hele VvE, inclusief btw</caption>
+            <thead><tr><th scope="col">Woningen</th><th scope="col">Per maand</th><th scope="col">12 maanden</th><th scope="col">Eerste 12 maanden, met inrichting</th></tr></thead>
+            <tbody>
+{{tariefrijen}}
+            </tbody>
+          </table>
+          <p class="klein">De jaarbedragen zijn een rekenvoorbeeld, geen minimale contractduur. De inrichting kost eenmalig {{inrichting}}. De vaste tarieven gelden voor een actieve VvE met één regulier woongebouw, een aanspreekpunt in het bestuur, eigen rekeningen, een sluitende administratie en gemiddeld maximaal {{facturen}} inkoopfacturen per maand. Na de intake bevestigen we de prijs.</p>
+        </div>
+        <div>
+          <h3>Wat kost extra werk?</h3>
+          <p class="klein">Dit zit niet in de maandprijs. We beginnen pas na akkoord van de VvE. Alle bedragen zijn inclusief btw.</p>
+          <dl class="extra-werk">
+{{extraWerk}}
+          </dl>
+        </div>
+      </div>
+    </details>
+
+    <div class="momenten">
+      <h3>Drie gesprekken, <em>drie momenten</em></h3>
+      <ol>
+        <li><strong>Voordat we beginnen</strong><p>Een gratis kennismaking van 30 minuten. Je zit nergens aan vast.</p></li>
+        <li><strong>Elk jaar</strong><p>Een online financieel overleg van 30 minuten met het bestuur. Dat zit in het pakket.</p></li>
+        <li><strong>Alleen als jullie dat willen</strong><p>Online begeleiding van de ALV voor {{alv}}, tot {{alvMinuten}} minuten. Het bestuur organiseert de vergadering.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -260,19 +301,48 @@
 {{/onderhoud}}
   </section>
 
+  <section class="wrap section section-flush" id="slapende-vve" aria-labelledby="slapend-title" data-geen-balk>
+    <div class="slapend">
+      <div class="slapend-kop">
+        <h2 id="slapend-title">Jullie VvE ligt stil. <em>Waar begin je?</em></h2>
+        <p class="lead">Misschien herken je dit. Ook met twee woningen kunnen we helpen.</p>
+        <ul class="incl">
+          <li>Er is al lang niet vergaderd</li>
+          <li>Niet duidelijk is wie het bestuur vormt</li>
+          <li>Niemand heeft een goed overzicht van de rekeningen</li>
+          <li>Er ontbreken jaarstukken</li>
+        </ul>
+      </div>
+      <ol class="stappen">
+        <li><span aria-hidden="true">1</span><div><strong>Verzamel wat er is</strong><p>Zoek samen met de andere eigenaar of eigenaren de splitsingsstukken, besluiten, inschrijving, rollen en bankinformatie op.</p></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>Breng de cijfers in kaart</strong><p>We kijken naar de administratie, de beginstand en wat er ontbreekt. Het bestuur of de eigenaren regelen de besluiten en machtigingen die in jullie situatie nodig zijn.</p></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>Maak een plan</strong><p>Jullie krijgen een voorstel voor de financiële inrichting, de eerste begroting, de bijdragen en de vaste verwerking.</p></div></li>
+      </ol>
+      <div class="slapend-voet">
+        <p><strong>Vanaf {{activeren}} voor begeleiding bij het activeren, inclusief btw.</strong> In het voorstel staat welke inrichting, welk herstelwerk en welke eventuele externe kosten zijn inbegrepen. Achterstallige boekjaren offreren we apart.</p>
+        <div class="toon-knoppen"><a class="btn btn-ink" href="mailto:{{email}}?subject=Onze%20VvE%20activeren" data-open="herstart">Bespreek het activeren</a><a class="link-arrow" href="#gezondheidscheck">Doe eerst de gratis check</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap section faq section-flush" id="vragen" aria-labelledby="vragen-title">
     <div class="faq-intro" data-rv><h2 id="vragen-title">Veelgestelde<br>vragen</h2><p class="lead">Staat jullie vraag er niet tussen? Stel hem gerust.</p><a class="link-arrow" href="mailto:{{email}}?subject=Vraag%20over%20VvE-administratie">Mail je vraag →</a></div>
     <div class="faq-list">
-      <details><summary>Wat kost de administratie voor onze hele VvE en wat is eenmalig?<i aria-hidden="true"></i></summary><p>Het basispakket kost {{maand}} per maand voor de hele VvE. De inrichting kost eenmalig {{inrichting}}. Over de eerste twaalf maanden is dat samen {{eerstejaar}}. Dat is een rekenvoorbeeld, geen contractduur. Alle bedragen zijn inclusief btw. Na de intake bevestigen we de prijs.</p></details>
+      <details><summary>Wat kost VvE-administratie voor twee, drie, zes of acht woningen?<i aria-hidden="true"></i></summary><p>Voor twee of drie woningen betaal je {{maand2}} per maand, voor zes woningen {{maand6}} en voor acht woningen {{maand8}}. Dat is voor de hele VvE, inclusief btw. De inrichting kost eenmalig {{inrichting}}. Bekijk <a href="#tarieven">alle tarieven</a> of <a href="#prijs">bereken jullie prijs</a>.</p></details>
       <details><summary>Wat is het verschil tussen mijn maandbijdrage en de prijs van VvE-administratie?<i aria-hidden="true"></i></summary><p>De maandbijdrage is wat je als eigenaar aan de vereniging betaalt. De prijscalculator berekent wat Storm voor de financiële administratie van de hele vereniging rekent. De {{vbBijdrage}} uit het voorbeeld is de bijdrage van appartement C.</p></details>
-      <details><summary>Hoe tel ik appartementsrechten als er ook garages of bergingen zijn?<i aria-hidden="true"></i></summary><p>Tel de rechten uit de splitsingsakte, niet alleen de woningen. Een losse garage, parkeerplaats of berging kan een apart appartementsrecht zijn. Hoort de berging bij een woning, dan telt die meestal niet apart mee. Twijfel je? Kies in de calculator ‘Weet ik niet’.</p></details>
-      <details><summary>Wat als onze VvE kleiner of groter is dan het basispakket?<i aria-hidden="true"></i></summary><p>Het basispakket is voor {{min}} t/m {{max}} appartementsrechten. Hebben jullie er minder of meer? Dan kijken we wat er nodig is en maken we een voorstel op maat.</p></details>
-      <details><summary>Wie geeft betalingen vrij en wie neemt contact op bij achterstanden?<i aria-hidden="true"></i></summary><p>Dat doet het bestuur. Wij laten zien welke bijdragen openstaan. Het bestuur geeft betaalopdrachten en neemt contact op met de eigenaar. Incassotrajecten horen niet bij het abonnement.</p></details>
-      <details><summary>Wat kan ons VvE-bestuur voorbereiden voor de ledenvergadering en kascommissie?<i aria-hidden="true"></i></summary><p>Jullie krijgen de jaarrekening, een conceptbegroting, het reserveoverzicht en de stukken die de kascommissie nodig heeft. De kascommissie doet zelf de controle. De vergadering bespreekt de stukken en neemt de besluiten. In de demo vergelijkt het bestuur vooraf de uitgaven met de begroting en bekijkt het de verwachte kosten van de dakrenovatie. Zo zien de leden waarover ze moeten beslissen.</p></details>
-      <details><summary>Kunnen we overstappen als de oude administratie nog niet klaar is?<i aria-hidden="true"></i></summary><p>Ja, dat kunnen we bespreken. We kijken eerst welke jaren en stukken ontbreken. Herstel van oude boekjaren valt buiten het basispakket. Daarvoor krijgen jullie vooraf een aparte offerte.</p></details>
+      <details><summary>Wij hebben een boven- en benedenwoning. Kan de administratie samen?<i aria-hidden="true"></i></summary><p>Ja, als jullie woningen samen in één VvE zitten. Dat hangt af van de juridische splitsing en staat in de splitsingsakte. De grens van twee woningen gaat over ons aanbod en zegt niets over jullie juridische situatie. Twijfel je? <a href="#contact">Dan kijken we samen</a>.</p></details>
+      <details><summary>Hoe tellen garages, parkeerplaatsen en bergingen mee?<i aria-hidden="true"></i></summary><p>Ze tellen niet mee als woning. Heeft een garage, parkeerplaats of berging een eigen appartementsrecht, dan bekijken we eerst wat dat betekent voor de administratie. Hoort de berging in de akte bij een woning, dan verandert er niets aan de prijs.</p></details>
+      <details><summary>Onze VvE heeft meer dan {{max}} woningen. Kan dat ook?<i aria-hidden="true"></i></summary><p>Dat kan in overleg. De vaste tarieven gelden voor {{min}} t/m {{max}} woningen. Voor een grotere VvE maken we een voorstel op maat.</p></details>
+      <details><summary>Wat doet Storm, wat blijft bij het bestuur en wie belt bij achterstanden?<i aria-hidden="true"></i></summary><p>Storm doet het financiële werk. Het bestuur geeft betalingen vrij en neemt contact op met de leden. Wij laten zien welke bijdragen openstaan, het bestuur volgt ze op. Incassotrajecten horen niet bij het pakket. Bekijk <a href="#wie-doet-wat">de hele verdeling</a>.</p></details>
+      <details><summary>Is dit volledig VvE-beheer?<i aria-hidden="true"></i></summary><p>Nee, dit is financieel VvE-beheer. Bij volledig beheer regelt een beheerder ook het onderhoud, de storingen en vaak de vergadering. Bij Storm doet het bestuur dat zelf. Zo kan een kleine VvE in zelfbeheer blijven en alleen de cijfers uitbesteden. Bij een lekkage neem je contact op met jullie bestuur.</p></details>
+      <details><summary>Kunnen we een slapende VvE activeren?<i aria-hidden="true"></i></summary><p>Ja, daar kunnen we bij helpen, ook bij twee woningen. Zolang het gebouw is gesplitst, blijft de VvE bestaan en hoort die <a href="https://www.kvk.nl/inschrijven/inschrijven-vereniging-van-eigenaars/" target="_blank" rel="noopener">ingeschreven te staan bij de KVK</a>. Begeleiding kost vanaf {{activeren}}, inclusief btw. Bekijk <a href="#slapende-vve">hoe je begint</a>.</p></details>
+      <details><summary>Wat gebeurt er met achterstallige boekjaren?<i aria-hidden="true"></i></summary><p>Die herstellen we alleen als jullie daar opdracht voor geven. We kijken eerst welke jaren en stukken ontbreken. Daarna krijgen jullie een aparte offerte. Overstappen kan dus ook als de oude administratie nog niet klaar is.</p></details>
+      <details><summary>Is het jaarlijkse financiële gesprek hetzelfde als een ALV?<i aria-hidden="true"></i></summary><p>Nee. Het jaarlijkse gesprek is een online overleg van 30 minuten tussen Storm en het bestuur. De ALV is de vergadering van alle leden, waarin zij besluiten nemen. Het bestuur organiseert die. Willen jullie Storm erbij hebben, dan kost online begeleiding {{alv}} voor maximaal {{alvMinuten}} minuten.</p></details>
+      <details><summary>Wie controleert de jaarstukken?<i aria-hidden="true"></i></summary><p>De leden, vaak via een kascommissie. Is er geen accountantsverklaring of raad van commissarissen, dan benoemt de vergadering elk jaar minstens twee leden die niet in het bestuur zitten. Voor een VvE met twee eigenaren staat daarvoor geen algemene uitzondering in de wet. Bespreek met jullie notaris hoe je dat regelt. Storm levert de jaarrekening, de conceptbegroting en de stukken voor de controle.</p></details>
       <details><summary>Betaal ik als eigenaar op de begane grond mee aan de lift?<i aria-hidden="true"></i></summary><p>Dat is niet te bepalen aan de hand van je verdieping. In ons voorbeeld zijn A en B voor het liftcontract uitgesloten in de oefenakte. Storm kan zo’n aparte verdeling bijhouden met kostenplaatsen. Laat voor jullie eigen VvE de bepalingen en de kostenpost controleren.</p></details>
       <details><summary>Hoe ziet een VvE of er genoeg is gespaard voor onderhoud?<i aria-hidden="true"></i></summary><p>Vergelijk de verwachte reserve op de betaaldatum met de geraamde kosten uit het onderhoudsplan. Bij De Rivierkade is er naar verwachting {{vbVerwacht}} beschikbaar voor een dak van {{vbDak}}. Het bestuur kan daardoor vooraf bespreken hoe de VvE {{vbTekort}} aanvult.</p></details>
-      <details><summary>Regelt Storm ook onderhoud of het maken van een bouwkundig MJOP?<i aria-hidden="true"></i></summary><p>Nee. Een meerjarenonderhoudsplan laat je maken door een bouwkundige partij. Onderhoud en storingen regelt het bestuur. Wij houden wel bij wat er is gereserveerd en uitgegeven.</p></details>
+      <details><summary>Is een MJOP altijd verplicht?<i aria-hidden="true"></i></summary><p>Nee, maar sparen voor onderhoud is dat wel. Voor een woongebouw kan het jaarbedrag komen uit een onderhoudsplan dat de vergadering heeft vastgesteld. Dat plan is hoogstens vijf jaar oud en kijkt minstens tien jaar vooruit. De andere route is minimaal {{referentie}} van de herbouwwaarde per jaar. De wet kent ook uitzonderingen, zoals een bankgarantie. Lees meer bij de <a href="{{bron}}" target="_blank" rel="noopener">Rijksoverheid</a>. Een technisch MJOP laat je maken door een bouwkundige partij. Wij leggen de geplande uitgaven naast jullie saldo en inleg.</p></details>
+      <details><summary>Hoe leveren we stukken aan en wat bewaren we zelf?<i aria-hidden="true"></i></summary><p>Dat gaat digitaal, via een veilige route die we samen afspreken. Het bestuur blijft verantwoordelijk voor de administratie en bewaart die zeven jaar. Digitaal bewaren mag onder voorwaarden, maar gooi papieren originelen niet zomaar weg. Voor een balans en staat van baten en lasten op papier gelden aparte regels. Kijk ook in jullie reglement.</p></details>
       <details><summary>Wat gebeurt er met mijn antwoorden op de gratis check?<i aria-hidden="true"></i></summary><p>Die blijven in het geheugen van deze pagina. Ze worden niet verstuurd en niet opgeslagen. Sluit of ververs je de pagina, dan zijn ze weg. Neem je daarna contact op, dan sturen we je antwoorden niet mee.</p></details>
       <details><summary>Voor welke regio werken jullie?<i aria-hidden="true"></i></summary><p>Ons kantoor staat in Capelle aan den IJssel. We richten ons op kleine VvE’s in Rotterdam, Capelle en omgeving. Langskomen kan op afspraak.</p></details>
     </div>
@@ -298,7 +368,7 @@
   <div class="wrap">
     <div class="footer-top">
       <a class="brand" href="{{hoofdsite}}" aria-label="Storm Boekhouders, naar de hoofdsite"><img src="assets/img/logo.svg" width="160" height="64" alt="Storm Boekhouders" loading="lazy"></a>
-      <nav class="footer-nav" aria-label="Footer"><a href="#top">Naar boven ↑</a><a href="{{hoofdsite}}">Voor ondernemers</a><a href="{{hoofdsite}}over-ons.html">Over ons</a></nav>
+      <nav class="footer-nav" aria-label="Footer"><a href="#top">Naar boven ↑</a><a href="{{hoofdsite}}">Voor ondernemers</a><a href="#team">Wie kijkt er mee?</a><a href="{{hoofdsite}}over-ons.html">Over Storm</a></nav>
       <a class="footer-mail" href="mailto:{{email}}">{{email}}</a>
     </div>
     <div class="footer-bottom"><span>© {{jaar}} {{juridisch}} · KvK {{kvk}} · Btw {{btw}} · {{straat}}, {{plaats}}</span><span class="footer-legal"><a href="{{hoofdsite}}privacy.html">Privacy</a><a href="{{hoofdsite}}cookies.html">Cookies</a><a href="{{hoofdsite}}voorwaarden.html">Voorwaarden</a></span></div>
@@ -306,7 +376,7 @@
 </footer>
 </div>
 
-<div class="mobile-bar" id="mobiele-balk" hidden><div><span data-balk-label>Hele VvE · incl. btw</span><strong data-balk-prijs>{{maand}}</strong></div><a class="btn btn-amber btn-small" href="#prijs" data-balk-knop>Bereken prijs</a></div>
+<div class="mobile-bar" id="mobiele-balk" hidden><div><span data-balk-label>Hele VvE · incl. btw</span><strong data-balk-prijs>Vanaf {{vanaf}}</strong></div><a class="btn btn-amber btn-small" href="#prijs" data-balk-knop>Bereken prijs</a></div>
 
 <dialog class="dialog" id="dlg-kennismaking" aria-labelledby="dlg-k-titel">
   <button class="dialog-close" type="button" aria-label="Sluiten" data-sluit>×</button>

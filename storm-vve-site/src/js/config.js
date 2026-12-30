@@ -1,6 +1,6 @@
 // Eén bron voor tarieven, grenzen, contactroute en onderhoudsreferentie.
 // De build vult hiermee ook de vaste teksten, FAQ en metadata in.
-// LET OP: de bedragen komen uit het voorlopige pilotplan. Storm bevestigt ze vóór livegang.
+// Tarieven 2027 volgens de prijslijst van Storm. Voor 2028 is een nieuwe versie nodig: er is geen automatische indexatie.
 
 export const CONFIG = Object.freeze({
   site: {
@@ -8,13 +8,25 @@ export const CONFIG = Object.freeze({
     hoofdsite: 'https://stormboekhouders.nl/',
   },
 
-  // Alle bedragen in hele centen, inclusief btw.
+  // Alle bedragen in hele centen, inclusief 21% btw, voor de hele VvE.
   prijs: {
-    maandCent: 9900,
-    inrichtingCent: 29500,
-    minRechten: 4,
-    maxRechten: 8,
+    versie: 'vve-2027',
+    jaar: 2027,
+    // Per maand, naar aantal woningen. 11-14 en 16-19: € 4 per extra woning vanaf 10.
+    maandCent: Object.freeze({
+      2: 4900, 3: 4900, 4: 5900, 5: 6500, 6: 6900, 7: 7500, 8: 7900, 9: 8500, 10: 8900,
+      11: 9300, 12: 9700, 13: 10100, 14: 10500, 15: 10900, 16: 11300, 17: 11700, 18: 12100, 19: 12500, 20: 12900,
+    }),
+    minWoningen: 2,
+    maxWoningen: 20,
+    inrichtingCent: 19500,
     maxFacturen: 10,
+    activerenVanafCent: 49500,
+    alvCent: 19500,
+    alvMinuten: 60,
+    analyseVanafCent: 14900,
+    // Per uur, inclusief btw.
+    uurCent: Object.freeze({ administratie: 9680, specialist: 13310, advies: 15730 }),
   },
 
   contact: {
@@ -39,6 +51,6 @@ export const CONFIG = Object.freeze({
     referentieNoemer: 1000,
     referentieTekst: '0,5%',
     bron: 'https://www.rijksoverheid.nl/themas/bouwen-en-wonen/huis-kopen/vraag-en-antwoord/huis-kopen/vve-geld-reserveren-groot-onderhoud',
-    gecontroleerdOp: '28 december 2026',
+    gecontroleerdOp: '30 december 2026',
   },
 });
