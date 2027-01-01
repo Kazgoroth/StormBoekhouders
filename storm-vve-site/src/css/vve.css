@@ -169,16 +169,18 @@ details[open]>summary i{background:var(--amber);transform:rotate(45deg)}
 .stop-num{position:absolute;top:4px;right:4px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--amber);font:700 18px/1 var(--serif);box-shadow:0 0 0 4px var(--sage-tint)}
 .stop h3{margin-top:20px}
 .stop p{margin-top:8px;max-width:20em;font-size:16px;line-height:1.6;color:var(--muted)}
-.journey-noot{margin-top:32px;padding-top:20px;border-top:1px solid #cfd4bf;text-align:center;font-size:15px;color:var(--muted)}
+.akte-uitleg{max-width:44em;margin:36px auto 0;text-align:center;font-size:16px;line-height:1.6;color:var(--muted)}
+.journey-noot{margin-top:20px;padding-top:20px;border-top:1px solid #cfd4bf;text-align:center;font-size:15px;color:var(--muted)}
 
 /* Team */
 .team{margin-top:88px}
 .team-kop{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,27rem);gap:18px 64px;align-items:last baseline}
 .team-kop h2 em{display:block}
 .team-kop .lead{font-size:18px}
-.team-lijst{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.team-lijst{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.team-lijst a{display:inline-block;min-height:32px;color:var(--ink)}
 .team-lijst img{width:100%;aspect-ratio:1.18;object-fit:cover;object-position:50% 20%;border-radius:var(--radius-lg)}
-.team-lijst li:nth-child(1) img{background:var(--sky-tint)}.team-lijst li:nth-child(2) img{background:var(--amber-tint)}.team-lijst li:nth-child(3) img{background:var(--linen)}
+.team-lijst li:nth-child(1) img{background:var(--sky-tint)}.team-lijst li:nth-child(2) img{background:var(--amber-tint)}.team-lijst li:nth-child(3) img{background:var(--sage-tint)}.team-lijst li:nth-child(4) img{background:var(--linen)}
 .team-lijst h3{margin-top:20px}
 .team-lijst p{margin-top:8px;font-size:16px;line-height:1.6;color:var(--muted)}
 .team-lijst .team-rol{margin-top:4px;font-size:15px;line-height:1.4;color:var(--amber-text)}
@@ -202,10 +204,11 @@ details[open]>summary i{background:var(--amber);transform:rotate(45deg)}
 .toon-kop h2 em{display:block}
 .toon-kop .lead{font-size:18px}
 .car-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.car-labels.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
 .car-labels button{min-height:48px;padding:8px 12px;border-radius:11px;font-size:15px;line-height:1.3;text-wrap:balance;transition:background .2s}
 .car-labels button:hover{background:var(--amber-tint)}
-.car-labels [aria-current]{background:var(--ink);color:var(--linen)}
-.car-labels [aria-current]:hover{background:var(--ink-hover)}
+.car-labels :is([aria-current],[aria-pressed=true]){background:var(--ink);color:var(--linen)}
+.car-labels :is([aria-current],[aria-pressed=true]):hover{background:var(--ink-hover)}
 .dias{margin-top:28px;display:grid;gap:48px}
 .dia{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px 44px;align-items:start}
 .dia-tekst{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:6px}
@@ -272,6 +275,42 @@ html:not(.js) :is(.car-labels,.car-knoppen,[data-deel]){display:none}
 .js .dia{grid-area:1/1;animation:wizin .3s ease}
 .js .dia.uit{visibility:hidden;animation:none}
 .wie-kop .lead{margin-top:18px}
+
+/* Vergadering */
+.wie-rob{margin-top:16px;font-size:16px}
+.wie-rob .link-arrow{margin-left:6px}
+.verg{padding-bottom:104px}
+.verg .section-head{margin-bottom:36px}
+.v-keuzes legend{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;width:100%;font:700 26px/1.2 var(--serif)}
+.v-keuzes legend span{font:500 14px/1.6 Quicksand,sans-serif;color:var(--muted)}
+.v-kaarten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.v-kaart{position:relative;display:block;cursor:pointer}
+.v-kaart input{position:absolute;top:22px;right:20px;width:20px;height:20px;margin:0;accent-color:var(--teal)}
+.v-in{display:flex;flex-direction:column;height:100%;padding:20px 20px 22px;border:1.5px solid var(--line-strong);border-radius:16px;background:var(--paper);transition:border-color .2s,background .2s}
+.v-kaart:hover .v-in{border-color:var(--amber)}
+.v-kaart input:checked+.v-in{border-color:var(--amber-text);background:var(--amber-tint)}
+.v-kaart input:focus-visible{outline:none}
+.v-kaart input:focus-visible+.v-in{outline:3px solid var(--amber-text);outline-offset:2px}
+.v-naam{padding-right:32px;font-size:16px;line-height:1.35;min-height:2.7em}
+.v-prijs{margin-top:6px;font:700 38px/1.1 var(--serif);letter-spacing:-.02em}
+.v-wat{margin-top:10px;font-size:15px;line-height:1.55;color:var(--muted)}
+.v-acties{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.v-noot{margin-top:16px;max-width:60em}
+.v-verloop{margin-top:44px;padding:32px;border-radius:var(--radius-xl);background:var(--sage-tint)}
+.v-deel{margin-top:28px}
+.js .v-deel{animation:wizin .3s ease}
+.mw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px 44px;align-items:start}
+.js .mw{animation:wizin .3s ease}
+html:not(.js) .mw+.mw{margin-top:44px}
+html:not(.js) :is(.v-kaart input,[data-neem-mee],.mw-knoppen){display:none}
+.mw-knoppen{display:flex;flex-wrap:wrap;gap:10px}
+.mw-knoppen .btn{background:var(--paper);border-color:var(--veld)}
+.mw-beelden{display:grid;gap:24px;min-width:0}
+.scherm.klein-beeld{padding:12px}
+.scherm.klein-beeld img{width:min(100%,477px);margin-inline:auto}
+.v-deel .uitklap{align-self:stretch;margin:0;border-color:#cfd4bf}
+.v-deel .uitklap summary i{background:var(--paper)}
+.v-deel .reken dl>div{border-color:#cfd4bf}.v-deel .reken .som{border:0}
 
 /* Calculator */
 .calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:start}
@@ -342,6 +381,19 @@ html:not(.js) :is(.car-labels,.car-knoppen,[data-deel]){display:none}
 .uitkomst{animation:wizin .35s ease;display:flex;flex-direction:column;gap:22px}
 .uitkomst h3{font-size:36px}
 .uitkomst>p{color:var(--muted)}
+.verg-keuze h4+.klein{margin-top:4px}
+.verg-keuze fieldset{margin-top:16px}
+.verg-keuze fieldset+.klein,.verg-keuze .verg-deel+.klein{margin-top:14px}
+.verg-keuze fieldset+fieldset{margin-top:20px}
+.verg-keuze legend{font-size:15px}
+.v-keuze span{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 12px;align-content:center;align-items:center}
+.v-keuze span::before{grid-row:1/3}
+.v-keuze small{grid-column:2/4;font-size:13px;line-height:1.45;color:var(--muted)}
+.v-keuze strong{grid-area:1/3;white-space:nowrap}
+.verg-deel{margin-top:10px}
+.sum-verg{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.sum-verg p+p{margin-top:4px;color:var(--muted)}
+.sum-verg .tekst-knop{padding:0}
 .cijfers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0}
 .cijfers div{background:var(--paper);padding:16px 20px}
 .cijfers dt{font-size:14px;line-height:1.4;color:var(--muted)}
@@ -482,7 +534,9 @@ progress::-moz-progress-bar{background:var(--amber);border-radius:6px}
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
 .faq-intro .lead{margin:20px 0 28px}
 .faq-list details{border-bottom:1px solid var(--line)}
-.faq-list details:first-child{border-top:1px solid var(--line)}
+.faq-list h3{margin:44px 0 14px;font-size:26px}
+.faq-list h3:first-child{margin-top:0}
+.faq-list h3+details{border-top:1px solid var(--line)}
 .faq-list summary{padding:20px 0;font-size:18px;line-height:1.45}
 .faq-list details p{padding:0 56px 26px 0;color:var(--muted)}
 .contact{background:var(--amber-tint);border-radius:var(--radius-xl);padding:0 64px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;overflow:hidden}
@@ -539,9 +593,13 @@ progress::-moz-progress-bar{background:var(--amber);border-radius:6px}
 .rv [data-rv]:not(.in){opacity:0;translate:0 28px}
 .rv [data-rv].in{transition:opacity .8s cubic-bezier(.16,.84,.3,1),translate .9s cubic-bezier(.16,.84,.3,1)}
 
+@media (max-width:1240px){.main-nav{gap:0}.main-nav a{padding-inline:12px}.header-cta .btn{padding-inline:16px;white-space:nowrap}}
 @media (max-width:1080px){
   .main-nav,.header-cta .btn{display:none}
-  .toon-kop,.dia,.toon-bestuur .dia{grid-template-columns:minmax(0,1fr)}
+  .team-lijst{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+  .v-kaarten{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v-naam{min-height:0}
+  .mw,.toon-kop,.dia,.toon-bestuur .dia{grid-template-columns:minmax(0,1fr)}
   .toon-bestuur .dia-beeld{order:0}
   .js .dia.uit{display:none}
   .dia:has(.dia-bron) .dia-beeld{grid-area:auto}
@@ -614,6 +672,21 @@ progress::-moz-progress-bar{background:var(--amber);border-radius:6px}
   .toon-kop{gap:14px;margin-bottom:22px}
   .toon-kop h2{font-size:clamp(31px,8.8vw,44px)}
   .toon-kop .lead{font-size:17px}
+  .verg{padding-bottom:76px}
+  .verg .section-head{margin-bottom:24px}
+  .v-kaarten{grid-template-columns:minmax(0,1fr);gap:10px}
+  .v-kaart input{top:19px;left:16px;right:auto}
+  .v-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:14px 16px 16px 48px}
+  html:not(.js) .v-in{padding-left:16px}
+  .v-naam{padding:0}
+  .v-prijs{margin:0;font-size:24px}
+  .v-wat{grid-column:1/-1;margin:0;font-size:14px}
+  .v-acties .btn,.mw-knoppen .btn{width:100%}
+  .v-verloop{margin-top:32px;padding:14px 14px 22px;border-radius:var(--radius-lg)}
+  .v-deel{margin-top:22px}
+  .akte-uitleg{text-align:left;margin-top:8px}
+  .wie-rob .link-arrow{margin:4px 0 0}
+  .car-labels.vier{grid-template-columns:repeat(2,minmax(0,1fr))}
   .car-labels{gap:4px;padding:4px;border-radius:14px}
   .car-labels button{padding:8px 3px;font-size:13.5px;min-height:52px}
   .dias{margin-top:22px}

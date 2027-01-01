@@ -4,6 +4,8 @@ Zelfstandige microsite zonder externe pakketten. De bestaande hoofdsite is niet 
 
 Tarieven 2027, calculator, team en herstartroute zijn op 30 december 2026 toegevoegd. Zie [docs/overdracht-2027.md](docs/overdracht-2027.md) voor wat er is gewijzigd, getest en nog te bevestigen.
 
+Rob, de vergaderkeuzes, notulen en het voorbeeld voor extra werk zijn op 1 januari 2027 toegevoegd. Zie [docs/overdracht-vergadering-2027.md](docs/overdracht-vergadering-2027.md). Dat is de actuele stand, met de controlelijst vóór publicatie.
+
 ## Starten, testen en bouwen
 
 Uitvoeren vanuit `storm-vve-site/`. Starten en bouwen kan met Node 20 of nieuwer. De browsertests vragen Node 22 of nieuwer en Chrome of Edge (`BROWSER_PATH` voor een ander pad).
@@ -25,6 +27,8 @@ Uitvoeren vanuit `storm-vve-site/`. Starten en bouwen kan met Node 20 of nieuwer
 | E-mailadres, agenda, bedrijfsgegevens | `src/js/config.js`, `contact` en `bedrijf` |
 | Onderhoudsreferentie en uitschakelen | `src/js/config.js`, `onderhoud` (`actief: false` haalt de rekentool uit de build) |
 | Paginateksten en FAQ | `src/index.html` |
+| Vergaderprijzen | `src/js/config.js`, `prijs.vergaderCent`. Namen en omschrijvingen staan in `src/js/vergadering.js`. De prijzen staan ook in de schermbeelden 14, 16, 17 en 19. Een unittest faalt als het bedrag van online begeleiding afwijkt van het voorbeeld |
+| Sectie over de ledenvergadering | `src/vergadering.mjs`, gedrag in `src/js/ui-vergadering.js` |
 | Teksten en beelden van de twee carrousels | `src/carrousels.mjs` |
 | Bedragen van voorbeeldvereniging De Rivierkade | `src/js/voorbeeld.js`. Werkt door in de carrousels, de vergelijking A/C en de FAQ. De demoschermen zelf zijn afbeeldingen en veranderen niet mee |
 | Vragen, redenen, uitkomstteksten van de calculator, lijst "Dit zit erin" | `src/js/prijs.js` |
@@ -50,7 +54,7 @@ Een link vanaf de hoofdsite of een verwijzing vanaf stormvve.nl is een los voors
 
 ## Bronnen voor de onderhoudsreservering
 
-Gecontroleerd op 28 december 2026.
+Gecontroleerd op 28 december 2026 en opnieuw op 1 januari 2027.
 
 - [Rijksoverheid](https://www.rijksoverheid.nl/themas/bouwen-en-wonen/huis-kopen/vraag-en-antwoord/huis-kopen/vve-geld-reserveren-groot-onderhoud): reserveren kan op basis van een MJOP of minimaal 0,5% van de herbouwwaarde per jaar. De herbouwwaarde staat op het polisblad. De pagina toont geen wijzigingsdatum.
 - Artikel 5:126 BW, gelezen via [Maxius](https://maxius.nl/burgerlijk-wetboek-boek-5/artikel126), versie geldig vanaf 1 januari 2024. Een onderhoudsplan is vastgesteld door de vergadering, hoogstens vijf jaar oud en beslaat minstens tien jaar.
@@ -70,7 +74,7 @@ Gecontroleerd op 28 december 2026.
 | Proef | Resultaat |
 |---|---|
 | Labels, vorige/volgende, uiteinden, teller, statusmelding | Geslaagd |
-| B3 open, dan C → A → C: € 175 → € 150 → € 175, B3 en prijsuitkomst onveranderd | Geslaagd |
+| B4 open, dan C → A → C: € 175 → € 150 → € 175, B4 en prijsuitkomst onveranderd | Geslaagd |
 | Ankers, vergroting, akte, Escape, focus terug | Geslaagd |
 | Delen, annuleren, kopiëren en kopiëren mislukt (nagebootst, niets verstuurd) | Geslaagd |
 | Vegen, verticaal scrollen, geen dubbele beelddownloads | Geslaagd |

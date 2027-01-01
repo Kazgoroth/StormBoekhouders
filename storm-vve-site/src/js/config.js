@@ -22,8 +22,8 @@ export const CONFIG = Object.freeze({
     inrichtingCent: 19500,
     maxFacturen: 10,
     activerenVanafCent: 49500,
-    alvCent: 19500,
-    alvMinuten: 60,
+    // Hulp bij de ledenvergadering, per VvE en per keer. De locatieprijs is toevallig gelijk aan de inrichting.
+    vergaderCent: Object.freeze({ uitleg: 8000, online: 14900, locatie: 19500 }),
     analyseVanafCent: 14900,
     // Per uur, inclusief btw.
     uurCent: Object.freeze({ administratie: 9680, specialist: 13310, advies: 15730 }),
@@ -51,6 +51,6 @@ export const CONFIG = Object.freeze({
     referentieNoemer: 1000,
     referentieTekst: '0,5%',
     bron: 'https://www.rijksoverheid.nl/themas/bouwen-en-wonen/huis-kopen/vraag-en-antwoord/huis-kopen/vve-geld-reserveren-groot-onderhoud',
-    gecontroleerdOp: '30 december 2026',
+    gecontroleerdOp: '1 januari 2027',
   },
 });

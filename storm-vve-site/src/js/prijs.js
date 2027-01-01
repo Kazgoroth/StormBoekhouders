@@ -1,6 +1,7 @@
 // Beslisregels en berekening van de prijscalculator. Zonder weergave of DOM.
 import { CONFIG } from './config.js';
 import { deelAfgerond, euro, leesAantal } from './format.js';
+import { begeleidingCent, vergaderRegels } from './vergadering.js';
 
 const P = CONFIG.prijs;
 export const BEREIK = `${P.minWoningen} t/m ${P.maxWoningen}`;
@@ -29,6 +30,7 @@ export const leegPrijs = () => ({
   rekeningen: null,
   jaarrekening: null,
   bijzonder: [],
+  vergaderingen: ['zelf'], // vrijwillig, één of twee keuzes uit vergadering.js
 });
 
 const JNO = { ja: 'Ja', nee: 'Nee', onbekend: 'Weet ik niet' };
@@ -226,15 +228,20 @@ const juridischOnzeker = (a) => a.woningenOnbekend || aantalVan(a) === 1
   || Object.entries(VRAGEN).some(([k, v]) => v.juridisch && a[k] === 'onbekend')
   || a.bijzonder.some((k) => BIJZONDER[k].juridisch);
 
-/** Alleen voor 2 t/m 20 woningen. Daarbuiten null, nooit een afgekapt aantal. */
-export function bereken(woningen) {
+/** Alleen voor 2 t/m 20 woningen. Daarbuiten null, nooit een afgekapt aantal. Vergaderingen veranderen de maandprijs niet. */
+export function bereken(woningen, vergaderingen = []) {
   const maand = P.maandCent[woningen];
   if (!Number.isInteger(woningen) || !maand) return null;
+  const jaar = 12 * maand;
+  const begeleiding = begeleidingCent(vergaderingen);
   return {
     maand,
     inrichting: P.inrichtingCent,
-    jaar: 12 * maand,
-    eersteJaar: 12 * maand + P.inrichtingCent,
+    jaar,
+    vergaderingen,
+    begeleiding,
+    voorbeeldjaar: jaar + begeleiding,
+    eersteJaar: jaar + begeleiding + P.inrichtingCent,
     perWoning: deelAfgerond(maand, woningen),
   };
 }
@@ -252,7 +259,7 @@ function route(a) {
   if (redenen.length) return { ...basis, status: 'maatwerk', vraagHerstart: a.bestuur === 'nee' };
   if (open.length) return { ...basis, status: 'controleren' };
   const woningen = aantalVan(a);
-  return { ...basis, status: 'standaard', woningen, prijs: woningen === null ? null : bereken(woningen) };
+  return { ...basis, status: 'standaard', woningen, prijs: woningen === null ? null : bereken(woningen, a.vergaderingen) };
 }
 
 /** status: onvolledig | herstart | nieuw | maatwerk | controleren | standaard */
@@ -278,7 +285,7 @@ export function omschrijving(u) {
       kop: 'Dit past bij ons standaardtarief',
       alineas: [
         `Voor jullie VvE rekenen we ${euro(u.prijs.maand)} per maand, inclusief btw. De inrichting kost eenmalig ${euro(u.prijs.inrichting)}. Bij gelijke verdeling komt de maandprijs neer op ${euro(u.prijs.perWoning, true)} per woning. De werkelijke verdeling volgt uit jullie splitsingsstukken.`,
-        `Twaalf maanden administratie kosten ${euro(u.prijs.jaar)}. Inclusief de eenmalige inrichting is dat ${euro(u.prijs.eersteJaar)} in de eerste twaalf maanden.`,
+        `Twaalf maanden administratie kosten ${euro(u.prijs.jaar)}. ${u.prijs.begeleiding ? `Met ${euro(u.prijs.begeleiding)} voor hulp bij ${u.prijs.vergaderingen.length > 1 ? 'de vergaderingen' : 'de vergadering'} komt het voorbeeldjaar op ${euro(u.prijs.voorbeeldjaar)}. ` : ''}Inclusief de eenmalige inrichting is dat ${euro(u.prijs.eersteJaar)} in de eerste twaalf maanden.`,
       ],
       noot: 'De jaarbedragen zijn een rekenvoorbeeld, geen minimale contractduur. Na de intake bevestigen we de prijs.',
     };
@@ -324,6 +331,7 @@ export function tekstUitkomst(a, u, datum) {
   if (o.noot) r.push(o.noot);
   if (u.redenen.length) r.push('', 'DIT IS ANDERS OF VRAAGT AANDACHT', ...u.redenen.map((x) => `- ${x}`));
   if (u.open.length) r.push('', 'NOG OP TE ZOEKEN', ...u.open.map((x) => `- ${x.wat}. ${x.waar}`));
+  if (u.status === 'standaard') r.push('', 'HULP BIJ DE VERGADERING, VRIJBLIJVEND GEKOZEN', ...vergaderRegels(u.prijs.vergaderingen).map((x) => `${x.label}: ${x.waarde}`));
   if (u.status === 'standaard') r.push('', 'INBEGREPEN', ...INBEGREPEN.map((x) => `- ${x}`));
   r.push('', 'JULLIE ANTWOORDEN', ...antwoordRegels(a).map((x) => `${x.label}: ${x.waarde}`));
   return r.join('\n');

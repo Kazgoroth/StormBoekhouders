@@ -3,16 +3,25 @@
 import { CONFIG } from './config.js';
 import { euro, leesAantal } from './format.js';
 import { VRAGEN } from './prijs.js';
+import { VERGADER, prijsTekst } from './vergadering.js';
 
 const OPENING = {
   herstart: 'Onze VvE ligt al een tijd stil. Wij willen graag bespreken hoe we die weer kunnen activeren.',
   nieuw: 'Onze VvE is net gestart. Wij willen graag een startgesprek over de administratie.',
 };
 
-export const basisTekst = (status) => [
+/** dienst: alleen bij een vraag over de vergadering, een sleutel uit VERGADER. */
+const vergaderVraag = (dienst) => (VERGADER[dienst]?.cent ? [
+  'Wij willen graag weten of Rob beschikbaar is voor onze ledenvergadering.',
+  '',
+  `Gewenste hulp: ${VERGADER[dienst].label.toLowerCase().replace('rob', 'Rob')}, ${prijsTekst(dienst)} per vergadering`,
+] : ['Wij willen graag bespreken welke hulp er mogelijk is bij onze ledenvergadering.', '', 'Gewenste hulp: nog te bespreken']).concat(
+  ['Gewenste datum en tijd:', 'Online of plaats:']);
+
+export const basisTekst = (status, dienst) => [
   'Hallo,',
   '',
-  OPENING[status] ?? 'Wij willen graag een voorstel ontvangen voor de administratie van onze VvE.',
+  ...(status === 'vergadering' ? vergaderVraag(dienst) : [OPENING[status] ?? 'Wij willen graag een voorstel ontvangen voor de administratie van onze VvE.']),
   '',
   'Naam:',
   'Telefoonnummer (optioneel):',
@@ -31,12 +40,14 @@ export const AANVRAAG_TITEL = {
   standaard: 'Vraag een voorstel aan',
   herstart: 'Bespreek het activeren',
   nieuw: 'Vraag een startgesprek aan',
+  vergadering: 'Vraag beschikbaarheid aan',
 };
 export const AANVRAAG_ANDERS = 'Bespreek jullie situatie';
 
 export const ONDERWERP = {
   herstart: 'Onze VvE activeren',
   nieuw: 'Startgesprek nieuwe VvE',
+  vergadering: 'Hulp bij onze ledenvergadering',
 };
 export const ONDERWERP_ANDERS = 'Voorstel VvE-administratie';
 
@@ -45,12 +56,20 @@ export function deelbareRegels(a, u) {
   const regels = [];
   const n = a.woningenOnbekend ? null : leesAantal(a.woningen);
   if (n !== null) regels.push({ id: 'woningen', label: 'Aantal woningen', regel: `Aantal woningen: ${n}` });
+  if (u.status === 'vergadering') return regels;
   if (a.facturen && a.facturen !== 'onbekend') {
     regels.push({ id: 'facturen', label: 'Aantal inkoopfacturen', regel: `Inkoopfacturen per maand: ${VRAGEN.facturen.opties[a.facturen].toLowerCase()}` });
   }
   regels.push({ id: 'dienst', label: 'Gewenste dienstverlening', regel: `Gewenste dienstverlening: ${DIENST[u.status] ?? 'VvE-administratie, voorstel op maat'}` });
   if (u.status === 'standaard') {
     regels.push({ id: 'prijs', label: 'Prijsindicatie', regel: `Prijsindicatie ${CONFIG.prijs.jaar}: ${euro(u.prijs.maand)} per maand en ${euro(u.prijs.inrichting)} eenmalig, inclusief btw` });
+    const { begeleiding, vergaderingen, voorbeeldjaar, eersteJaar } = u.prijs;
+    if (begeleiding) {
+      regels.push({
+        id: 'vergadering', label: 'Hulp bij de vergadering',
+        regel: `Hulp bij de vergadering: ${vergaderingen.filter((k) => VERGADER[k].cent).map((k) => `${VERGADER[k].label} ${prijsTekst(k)}`).join(' en ')}. Totaal voorbeeldjaar ${euro(voorbeeldjaar)}, eerste twaalf maanden ${euro(eersteJaar)}`,
+      });
+    }
   }
   return regels;
 }
@@ -66,7 +85,7 @@ export function wisselRegel(tekst, regel, aan) {
     return regels.join('\n');
   }
   if (regels.includes(regel)) return tekst;
-  const gegevens = regels.findLastIndex((r) => /^(Aantal woningen|Inkoopfacturen per maand|Gewenste dienstverlening|Prijsindicatie \d+): /.test(r));
+  const gegevens = regels.findLastIndex((r) => /^(Aantal woningen|Inkoopfacturen per maand|Gewenste dienstverlening|Prijsindicatie \d+|Hulp bij de vergadering): /.test(r));
   if (gegevens >= 0) regels.splice(gegevens + 1, 0, regel);
   else {
     const naam = regels.findIndex((r) => r.startsWith('Naam:'));

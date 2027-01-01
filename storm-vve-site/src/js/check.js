@@ -187,6 +187,14 @@ export function herstartHulp(antwoorden, stil = false) {
   return null;
 }
 
+/** Verwijzing naar uitleg op de pagina bij een open punt. Telt niet mee en noemt geen betaalde keuze. */
+export function uitlegLink(nr, antwoord) {
+  if (antwoord === 'ja') return null;
+  if (nr === 6) return { href: '#bestuur-3', tekst: 'Bekijk een voorbeeld van de jaarstukken' };
+  if (nr === 3) return { href: '#vergadering', tekst: 'Lees hoe je de vergadering aanpakt' };
+  return null;
+}
+
 /** Platte tekst, bruikbaar als afdrukken op het apparaat niet lukt. */
 export function tekstSamenvatting(antwoorden, datum, stil = false) {
   const t = telCheck(antwoorden);

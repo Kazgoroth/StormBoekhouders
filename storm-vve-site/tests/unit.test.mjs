@@ -8,6 +8,10 @@ import { TARIEF } from './tarief.mjs';
 import { leesInvoer, berekenReservering } from '../src/js/onderhoud.js';
 import { basisTekst, deelbareRegels, wisselRegel, mailLink } from '../src/js/aanvraag.js';
 
+import { readFileSync } from 'node:fs';
+import { uitlegLink } from '../src/js/check.js';
+import { begeleidingCent, perWoningTekst } from '../src/js/vergadering.js';
+
 const nb = (s) => s.replaceAll('\u00a0', ' ');
 const regulier = (extra = {}) => ({
   ...leegPrijs(), woningen: '6', gebouw: 'een', extra: 'nee', situatie: 'actief', facturen: 'standaard', bestuur: 'ja', rekeningen: 'ja', jaarrekening: 'ja', bijzonder: ['geen'], ...extra,
@@ -47,6 +51,39 @@ test('standaardresultaat bij zes woningen, letterlijk', () => {
   assert.ok(t.includes('Voor jullie VvE rekenen we € 69 per maand, inclusief btw. De inrichting kost eenmalig € 195. Bij gelijke verdeling komt de maandprijs neer op € 11,50 per woning. De werkelijke verdeling volgt uit jullie splitsingsstukken.'));
   assert.ok(t.includes('Twaalf maanden administratie kosten € 828. Inclusief de eenmalige inrichting is dat € 1.023 in de eerste twaalf maanden.'));
   assert.doesNotMatch(t, /ALV|analyse|€ 149|€ 495/, 'geen voorgeselecteerde extra’s');
+});
+
+test('alle 247 rekenproeven uit het aangeleverde pakket', () => {
+  const proef = JSON.parse(readFileSync(new URL('./rekenproeven.json', import.meta.url), 'utf8'));
+  assert.equal(proef.gevallen.length, 247);
+  assert.deepEqual({ ...CONFIG.prijs.vergaderCent }, proef.vergaderprijzen);
+  for (const g of proef.gevallen) {
+    for (const keuzes of [g.keuzes, [...g.keuzes, 'zelf'].slice(0, 2)]) {
+      const a = regulier({ woningen: String(g.woningen), vergaderingen: keuzes });
+      const u = beoordeel(a); const p = u.prijs;
+      assert.deepEqual([p.maand, p.jaar, p.begeleiding, p.voorbeeldjaar, p.eersteJaar], [g.maand, g.basisjaar, g.begeleiding, g.voorbeeldjaar, g.eerstetwaalfmaanden], JSON.stringify(g));
+      const t = tekstUitkomst(a, u, '');
+      assert.ok(t.includes(euro(g.eerstetwaalfmaanden)) && (!g.begeleiding || t.includes(euro(g.voorbeeldjaar))));
+      const regel = deelbareRegels(a, u).find((r) => r.id === 'vergadering');
+      assert.equal(!!regel, g.begeleiding > 0);
+      if (regel) assert.ok(regel.regel.includes(euro(g.voorbeeldjaar)) && regel.regel.includes(euro(g.eerstetwaalfmaanden)));
+    }
+  }
+});
+
+test('vergadering: illustratie per woning, grens en aanvraag', () => {
+  assert.equal(nb(perWoningTekst(['online'], 3)), 'Deze vergadering kost samen € 149. Bij een gelijke verdeling is dat ongeveer € 49,67 per woning, één keer.');
+  assert.equal(perWoningTekst(['zelf'], 3), '');
+  assert.throws(() => begeleidingCent(['online', 'online', 'online']));
+  assert.throws(() => begeleidingCent(['onbekend']));
+  assert.equal(beoordeel(regulier({ woningen: '21', vergaderingen: ['online'] })).prijs, undefined);
+  const t = nb(basisTekst('vergadering', 'online'));
+  assert.match(t, /Rob beschikbaar[\s\S]*online begeleiding, € 149 per vergadering[\s\S]*Gewenste datum[\s\S]*Online of plaats/);
+  assert.doesNotMatch(basisTekst('vergadering', 'zelf'), /€/);
+});
+
+test('check: uitleg bij open punten verandert de telling niet', () => {
+  assert.equal(uitlegLink(6, 'ja'), null); assert.equal(uitlegLink(6, 'nee').href, '#bestuur-3'); assert.equal(uitlegLink(3, 'deels').href, '#vergadering'); assert.equal(uitlegLink(1, 'nee'), null);
 });
 
 test('ongeldige aantallen geven een gerichte fout en geen prijs', () => {
@@ -258,5 +295,8 @@ test('voorbeeldvereniging: bijdragen en verschillen kloppen onderling', async ()
   assert.equal(VB.appartementen.reduce((s, a) => s + bijdrage(a).regels[1].cent, 0) * 12, VB.lift.jaarCent);
   assert.equal(VB.appartementen.reduce((s, a) => s + bijdrage(a).totaal, 0) * 12, 1200000);
   assert.deepEqual([VB.over, VB.inleg, VB.verwacht, VB.tekort, VB.ineens, VB.extraMaand], [12000, 30000, 2280000, 600000, 100000, 4167]);
+  assert.deepEqual([VB.tekortEerder, VB.ineensEerder, VB.ineensVerschil, VB.extraDiensten], [780000, 130000, 30000, 29800]);
+  // De schermen tonen deze prijs. Faalt dit na een tariefwijziging, maak dan eerst nieuwe beelden 14, 16, 17 en 19.
+  assert.equal(VB.online, CONFIG.prijs.vergaderCent.online);
   assert.deepEqual([VB.terugAB, VB.terugCF, 2 * VB.terugAB + 4 * VB.terugCF], [4000, 1000, VB.lager - VB.liftMeer]);
 });

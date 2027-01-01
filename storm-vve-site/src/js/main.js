@@ -6,6 +6,7 @@ import { startCarrousel } from './ui-carrousel.js';
 import { startLift } from './ui-lift.js';
 import { startScherm } from './ui-scherm.js';
 import { startDeel } from './ui-deel.js';
+import { startVergadering } from './ui-vergadering.js';
 
 const $ = (id) => document.getElementById(id);
 const html = document.documentElement;
@@ -24,6 +25,7 @@ document.querySelectorAll('[data-carrousel]').forEach(startCarrousel);
 startLift($('lift-tool'));
 startScherm($('dlg-scherm'));
 startDeel($('deel'));
+startVergadering({ root: $('vergadering'), neemMee: calculator.neemMee });
 
 // Een link naar de tarieventabel klapt die meteen open.
 const toonTarieven = () => { if (location.hash === '#tarieven') $('tarieven').open = true; };
