@@ -1,5 +1,5 @@
 import { datumNL, esc } from './format.js';
-import { BEPERKING, CHECK, GEEN_BOEKJAAR, GROEP, KEUZES, LABELS, TIP_ALLES_OP_ORDE, herstartHulp, kop, leegCheck, telCheck, tekstSamenvatting, toelichting } from './check.js';
+import { BEPERKING, CHECK, GEEN_BOEKJAAR, GROEP, KEUZES, LABELS, TIP_ALLES_OP_ORDE, herstartHulp, kop, leegCheck, telCheck, tekstSamenvatting, toelichting, uitlegLink } from './check.js';
 import { printCheck, wisRapport } from './afdruk.js';
 import { icoon, keuzeVeld, kopieer, meld, naarKop, toonFouten } from './ui.js';
 
@@ -60,7 +60,8 @@ export function startCheck({ root, openKennismaking }) {
       <div class="acties"><button class="btn btn-teal" type="button" data-print>${icoon('print')}Print of bewaar als pdf</button><button class="btn btn-ghost" type="button" data-bespreek>Bespreek de uitkomst met Storm</button></div>
       <div><h4>Alle onderwerpen</h4><ul class="onderwerpen">${CHECK.map((q, i) => {
         const a = antwoorden[i];
-        return `<li><div class="ow-kop"><strong>${q.nr}. ${q.onderwerp}</strong>${status(a)}<button type="button" class="pas-aan" data-naar="${i}">Pas aan<span class="sr-only">: ${q.onderwerp}</span></button></div><p>Jullie antwoord: ${LABELS[a]}. ${esc(q.uitleg)}</p><p class="actie">${esc(q[a])}</p></li>`;
+        const link = uitlegLink(q.nr, a);
+        return `<li><div class="ow-kop"><strong>${q.nr}. ${q.onderwerp}</strong>${status(a)}<button type="button" class="pas-aan" data-naar="${i}">Pas aan<span class="sr-only">: ${q.onderwerp}</span></button></div><p>Jullie antwoord: ${LABELS[a]}. ${esc(q.uitleg)}</p><p class="actie">${esc(q[a])}</p>${link ? `<p><a href="${link.href}">${link.tekst}</a></p>` : ''}</li>`;
       }).join('')}</ul></div>
       <details class="tekstversie"><summary>Lukt printen niet? Bekijk de tekstversie</summary><label class="sr-only" for="check-tekst">Samenvatting als tekst</label><textarea id="check-tekst" rows="10" readonly>${esc(tekstSamenvatting(antwoorden, datumNL(), stil))}</textarea><button class="btn btn-ghost btn-small" type="button" data-kopieer>Kopieer tekst</button><p class="form-status" role="status"></p></details>
       <p class="klein">${BEPERKING}</p>

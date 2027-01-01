@@ -10,9 +10,9 @@ export function startScherm(d) {
 
   const teken = () => {
     const smal = innerWidth < 768;
-    // Schermen zijn op dubbele dichtheid gemaakt: de halve breedte is de ware grootte op een telefoon.
-    const breed = smal ? Math.max(maat.w / 2, 640) : maat.w;
-    const passend = maat.w < 1000 ? Math.min(vlak.clientWidth, 420) : vlak.clientWidth;
+    // De brede schermen zijn op dubbele dichtheid gemaakt: de halve breedte is daar de ware grootte op een telefoon.
+    const breed = smal && maat.w > 1300 ? maat.w / 2 : maat.w;
+    const passend = maat.w < 1000 && maat.h > maat.w * 1.3 ? Math.min(vlak.clientWidth, 420) : vlak.clientWidth;
     img.width = Math.round(groot ? breed : Math.min(passend, maat.w));
     img.height = Math.round((img.width * maat.h) / maat.w);
     knop.textContent = groot ? 'Toon hele scherm' : 'Toon op ware grootte';

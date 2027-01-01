@@ -2,6 +2,7 @@
 import { CONFIG } from './config.js';
 import { datumNL, esc, euro } from './format.js';
 import { INBEGREPEN, antwoordRegels, omschrijving } from './prijs.js';
+import { perWoningTekst, vergaderRegels } from './vergadering.js';
 import { BEPERKING, CHECK, GROEP, LABELS, TIP_ALLES_OP_ORDE, herstartHulp, kop, telCheck, tellingTekst, toelichting } from './check.js';
 
 const { contact, bedrijf, site } = CONFIG;
@@ -55,15 +56,17 @@ export function printPrijs(a, u) {
       <tr><th scope="row">Per maand voor de hele VvE</th><td class="bedrag">${euro(p.maand)}</td></tr>
       <tr><th scope="row">Eenmalig voor de inrichting</th><td class="bedrag">${euro(p.inrichting)}</td></tr>
       <tr><th scope="row">12 maanden administratie</th><td class="bedrag">${euro(p.jaar)}</td></tr>
+      ${vergaderRegels(p.vergaderingen).map((r) => `<tr><th scope="row">${r.label}: ${esc(r.waarde.split(', ')[0])}</th><td class="bedrag">${esc(r.waarde.split(', ')[1])}</td></tr>`).join('')}
+      <tr><th scope="row">Totaal voorbeeldjaar</th><td class="bedrag">${euro(p.voorbeeldjaar)}</td></tr>
       <tr><th scope="row">Eerste 12 maanden, inclusief inrichting</th><td class="bedrag">${euro(p.eersteJaar)}</td></tr>
       <tr><th scope="row">Gemiddeld per woning per maand</th><td class="bedrag">${euro(p.perWoning, true)}</td></tr></tbody></table>
-      <p>Alle bedragen zijn inclusief btw. Dit is de vergoeding voor Storm, niet de bijdrage van eigenaren aan de VvE.</p>
+      <p>Alle bedragen zijn inclusief btw. Dit is de vergoeding voor Storm, niet de bijdrage van eigenaren aan de VvE.${p.begeleiding ? ` ${esc(perWoningTekst(p.vergaderingen, u.woningen))} De hulp bij de vergadering is vrijblijvend gekozen en nog niet afgesproken.` : ''}</p>
       <div class="r-kolommen">${lijst('Inbegrepen', INBEGREPEN.map(esc))}</div>`;
   } else {
     midden = alineas + lijst(u.status === 'maatwerk' ? 'Hierom past het vaste tarief niet' : 'Dit nemen we mee in het gesprek', u.redenen.map(esc))
       + lijst('Nog op te zoeken', u.open.map((x) => `<strong>${esc(x.wat)}.</strong> ${esc(x.waar)}`));
   }
-  const antwoorden = antwoordRegels(a).map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.waarde)}</td></tr>`).join('');
-  return print(kader(`<h1>${o.kop}</h1>${midden}<h2>Jullie antwoorden</h2><table><tbody>${antwoorden}</tbody></table>`,
+  const antwoorden = antwoordRegels(a).map((r) => `<li>${esc(r.label)}: ${esc(r.waarde)}</li>`).join('');
+  return print(kader(`<h1>${o.kop}</h1>${midden}<h2>Jullie antwoorden</h2><div class="r-kolommen"><ul>${antwoorden}</ul></div>`,
     `Gebaseerd op jullie eigen antwoorden en de tarieven ${CONFIG.prijs.jaar} van Storm. ${o.noot || 'Voor deze situatie is nog geen prijs berekend. Storm bespreekt met jullie wat er nodig is.'}`), 'Prijsindicatie VvE Storm');
 }

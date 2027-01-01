@@ -45,12 +45,29 @@ test('tarieven 2027 staan volledig in de HTML, oude prijzen nergens', () => {
   const h = lees(m).replaceAll('\u00a0', ' ');
   for (const [n, ...bedragen] of TARIEF) assert.ok(h.includes(`<tr><th scope="row">${n}</th>${bedragen.map((b) => `<td>${inEuro(b)}</td>`).join('')}</tr>`), `rij ${n}`);
   for (const t of ['vanaf € 495', '€ 96,80', '€ 133,10', '€ 157,30', 'vanaf € 149', 'Vanaf € 49 per maand voor de hele VvE.', 'Tarieven 2027', 'VvE-administratie vanaf 2 woningen | Storm Boekhouders']) assert.ok(h.includes(t), t);
-  for (const id of ['prijs', 'gezondheidscheck', 'contact', 'vragen', 'voorbeeld', 'voor-besturen', 'voor-eigenaren', 'team', 'slapende-vve', 'tarieven']) assert.equal(h.split(`id="${id}"`).length, 2, id);
+  for (const id of ['prijs', 'gezondheidscheck', 'contact', 'vragen', 'voorbeeld', 'voor-besturen', 'voor-eigenaren', 'team', 'slapende-vve', 'tarieven', 'diensten', 'vergadering', 'meerwerk', 'wie-doet-wat', 'overstappen', 'deel']) assert.equal(h.split(`id="${id}"`).length, 2, id);
   const alles = [h, ...['config', 'prijs', 'ui-prijs', 'afdruk', 'aanvraag'].map((f) => lees(m, `assets/js/${f}.js`))].join('\n').replaceAll('\u00a0', ' ').replaceAll('&nbsp;', ' ');
   assert.doesNotMatch(alles, /€ ?99(?!\d)|€ ?295|1\.188|1\.483|4 t\/m 8|\b(9900|29500|118800|148300)\b|basispakket/i);
   assert.doesNotMatch(alles, /€ 690/);
-  const offer = JSON.parse(/ld\+json">(.*?)<\/script>/s.exec(h)[1])['@graph'][1].offers.priceSpecification;
-  assert.deepEqual([offer[0].minPrice, offer[0].maxPrice, offer[1].price], ['49.00', '129.00', '195.00']);
+  const offer = JSON.parse(/ld\+json">(.*?)<\/script>/s.exec(h)[1])['@graph'][1].offers;
+  const [maand, inrichting] = offer[0].priceSpecification;
+  assert.deepEqual([maand.minPrice, maand.maxPrice, inrichting.price], ['49.00', '129.00', '195.00']);
+  assert.deepEqual(offer.slice(1).map((o) => o.priceSpecification.price), ['80.00', '149.00', '195.00']);
+  rmSync(m, { recursive: true });
+});
+
+test('vergadering: prijzen, voorwaarden en casus staan in de HTML, het oude aanbod nergens', () => {
+  const m = bouw({ uit: tijdelijk() });
+  const h = lees(m).replaceAll('\u00a0', ' ');
+  for (const t of ['€ 0 extra', '<span class="v-prijs">€ 80</span>', '<span class="v-prijs">€ 149</span>', '<span class="v-prijs">€ 195</span>', 'afhankelijk van beschikbaarheid', 'één gebundelde correctieronde', 'is geen opdracht voor extra werk', '€ 298', '€ 1.300 per woning', '€ 7.800', 'Rob Storm', 'Vergaderbegeleiding', 'Wat kost VvE-administratie voor 3 appartementen?', 'Wie maakt de notulen van de VvE?', 'Hoe activeer ik een slapende VvE?']) assert.ok(h.includes(t), t);
+  const kaal = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  // Elke € 195 hoort bij de inrichting, een bezoek op locatie of een jaarbedrag.
+  for (const x of kaal.matchAll(/€ 195(?!\d)/g)) assert.match(kaal.slice(Math.max(0, x.index - 240), x.index + 160), /inrichting|locatie/i);
+  assert.doesNotMatch(kaal, /(online begeleiding|ALV)[^.€]{0,40}€ 195(?! op locatie)/i);
+  assert.match(kaal, /eenmalige? inrichting € 195|inrichting kost eenmalig € 195/i);
+  assert.doesNotMatch(kaal, /24\/7|goedkoopste|alles geregeld|MJOP[^.]{0,40}2029 verplicht|weeklimiet/i);
+  assert.doesNotMatch(h, /chatgpt|Voorbeeld\.html|rekenproeven|origineel\//i);
+  assert.ok(!existsSync(join(m, 'rekenproeven.json')));
   rmSync(m, { recursive: true });
 });
 

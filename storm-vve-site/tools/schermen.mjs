@@ -9,6 +9,8 @@ const img = join(dirname(fileURLToPath(import.meta.url)), '../src/img');
 // bron, uitvoer, breedte, [x, y, breedte, hoogte] van de uitsnede
 const WERK = [
   ...['02-bestuur', '03-eigenaar', '04-dakrenovatie', '05-jaarrekening'].flatMap((n) => [[n, `${n}-760`, 760], [n, `${n}-1280`, 1280]]),
+  ...['13-jaarplanning-bestuur', '15-notulen-bestuur', '16-offerte-bestuur', '17-geen-meerwerk'].map((n) => [n, `${n}-760`, 760]),
+  ['17-geen-meerwerk', '17-geen-meerwerk-uitsnede', 670, [28, 545, 670, 268]],
   ['10-eigenaar-mobiel', '10-eigenaar-mobiel-480', 480],
   ['11-bestuur-mobiel', '11-bestuur-mobiel-480', 480],
   ['12-liftverdeling-detail', '12-liftverdeling-detail-960', 960],

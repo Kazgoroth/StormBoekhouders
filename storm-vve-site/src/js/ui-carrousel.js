@@ -30,6 +30,12 @@ export function startCarrousel(root) {
   vorige.addEventListener('click', () => ga(nu - 1));
   volgende.addEventListener('click', () => ga(nu + 1));
 
+  // Een link elders op de pagina naar een onderwerp zet eerst het goede voorbeeld klaar.
+  document.addEventListener('click', (e) => {
+    const i = dias.findIndex((d) => e.target.closest('a')?.getAttribute('href') === `#${d.id}`);
+    if (i >= 0) ga(i);
+  });
+
   // Pijltjes werken alleen op de onderwerplabels, zodat keuzerondjes en tekst hun eigen toetsen houden.
   root.querySelector('.car-labels').addEventListener('keydown', (e) => {
     const doel = { ArrowLeft: nu - 1, ArrowRight: nu + 1, Home: 0, End: dias.length - 1 }[e.key];

@@ -33,18 +33,21 @@ export function startContact({ calculator }) {
   const zetLink = () => { mail.href = mailLink(onderwerp, tekst.value); };
 
   /** losse: een vaste route buiten de calculator om. Dan gaan er geen calculatorantwoorden mee. */
-  function openAanvraag({ losse = null } = {}) {
-    const a = losse ? leegPrijs() : calculator().antwoorden();
+  function openAanvraag({ losse = null, dienst = null } = {}) {
+    const nu = calculator().antwoorden();
+    // Bij een vraag over de vergadering kan de bezoeker alleen het aantal woningen zelf aanvinken.
+    const a = losse === 'vergadering' ? { ...leegPrijs(), woningen: nu.woningen, woningenOnbekend: nu.woningenOnbekend } : losse ? leegPrijs() : nu;
     const u = losse ? { status: losse } : calculator().uitkomst();
     const s = u.status;
-    const sleutel = JSON.stringify([losse, a]);
+    const sleutel = JSON.stringify([losse, dienst, a]);
     if (sleutel !== vorige) {
       vorige = sleutel;
       regels = deelbareRegels(a, u);
-      tekst.value = basisTekst(s);
+      tekst.value = basisTekst(s, dienst);
       aanvraag.querySelector('[data-regels]').innerHTML = regels.map((r) => `<label class="vink"><input type="checkbox" value="${r.id}">${esc(r.regel)}</label>`).join('');
     }
     aanvraag.querySelector('h2').textContent = AANVRAAG_TITEL[s] ?? AANVRAAG_ANDERS;
+    aanvraag.querySelector('.meesturen').hidden = !regels.length;
     aanvraag.querySelector('legend').textContent = losse ? 'Meesturen' : 'Overnemen uit de calculator';
     onderwerp = ONDERWERP[s] ?? ONDERWERP_ANDERS;
     status.textContent = '';
@@ -74,6 +77,7 @@ export function startContact({ calculator }) {
     if (!k || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     if (k.dataset.open === 'herstart') openAanvraag({ losse: 'herstart' });
+    else if (k.dataset.open === 'vergadering') openAanvraag({ losse: 'vergadering', dienst: document.querySelector('[name=v-dienst]:checked')?.value ?? null });
     else openKennismaking();
   });
   return { openKennismaking, openAanvraag };

@@ -12,23 +12,23 @@ const status = async () => { await wacht(560); return (await p.js("document.quer
 test('carrousels: labels, knoppen, teller, uiteinden en eigen positie', async () => {
   await open(1440, 900);
   assert.equal(await actief(B), 'bestuur-1'); assert.equal(await p.js(`document.querySelector('${B} [data-vorige]').disabled`), true);
-  await p.klik(`${B} [data-volgende]`); assert.equal(await actief(B), 'bestuur-2'); assert.match(await tekst(`${B} [data-teller]`), /2 van 3/);
-  assert.equal(await status(), 'Jaarrekening, 2 van 3');
+  await p.klik(`${B} [data-volgende]`); assert.equal(await actief(B), 'bestuur-2'); assert.match(await tekst(`${B} [data-teller]`), /2 van 4/);
+  assert.equal(await status(), 'Planning, 2 van 4');
   const hoogte = await boven(`${B} .car-knoppen`);
-  await p.klik(`${B} [data-volgende]`); assert.equal(await actief(B), 'bestuur-3');
+  await p.klik(`${B} [data-volgende]`); assert.equal(await actief(B), 'bestuur-3'); await p.klik(`${B} [data-volgende]`); assert.equal(await actief(B), 'bestuur-4');
   assert.equal(await boven(`${B} .car-knoppen`), hoogte, 'bediening verspringt niet');
   assert.ok(await focusIn(`${B} [data-vorige]`), 'focus gaat naar de knop die nog werkt');
   assert.equal(await actief(E), 'eigenaar-1');
 
-  // Calculator invullen, daarna de vergelijking: B3 en de prijsuitkomst blijven staan.
+  // Calculator invullen, daarna de vergelijking: B4 en de prijsuitkomst blijven staan.
   await prijs(); const uitkomst = await tekst(PT);
   await label(E, 3); assert.match(await tekst('#lift-tool .som'), /€ 175/); assert.match(await tekst('#lift-tool'), /C betaalt een kwart/);
   await vakFoto('desktop-voorbeeld-liftkosten-c', E);
   await p.klik('[name=appartement][value=A]'); assert.match(await tekst('#lift-tool .som'), /€ 150/); assert.match(await tekst('#lift-tool'), /A betaalt niet mee/);
   assert.match(await status(), /Appartement A: € 150 per maand/); await vakFoto('desktop-voorbeeld-liftkosten-a', E);
   await p.klik('[name=appartement][value=C]'); assert.match(await tekst('#lift-tool .som'), /€ 175/);
-  assert.equal(await actief(E), 'eigenaar-3'); assert.equal(await actief(B), 'bestuur-3'); assert.equal(await tekst(PT), uitkomst);
-  for (const [s, n] of [[B, 'bestuur'], [E, 'eigenaar']]) for (const i of [1, 2, ...(n === 'bestuur' ? [3] : [])]) {
+  assert.equal(await actief(E), 'eigenaar-3'); assert.equal(await actief(B), 'bestuur-4'); assert.equal(await tekst(PT), uitkomst);
+  for (const [s, n] of [[B, 'bestuur'], [E, 'eigenaar']]) for (const i of [1, 2, ...(n === 'bestuur' ? [3, 4] : [])]) {
     await label(s, i); await wacht(150); assert.ok(await p.js(`(() => { const i = document.querySelector('#${n}-${i} img'); return i.complete && i.naturalWidth > 0; })()`)); await vakFoto(`desktop-voorbeeld-${n}-${i}`, s);
   }
 });
@@ -99,20 +99,20 @@ test('mobiel: vegen, begin van het volgende voorbeeld en beelden één keer gela
   for (let y = -1, i = 0; i < 20 && y !== (y = await p.js('scrollY')); i++) await wacht(200); // uitrollen
   await p.klik(`${B} [data-volgende]`); await wacht(120); const t = await boven(`${B} .car`); assert.ok(t >= 72 && t < 110, `begin in beeld ${t}`);
   await p.klik(`${B} [data-volgende]`); await wacht(300);
-  const b = await beelden(); assert.equal(new Set(b).size, b.length, b.join()); assert.ok(b.every((n) => !/^0[245]-\w+(-760|-1280)?\.webp/.test(n)), `alleen mobiele varianten: ${b}`);
+  const b = await beelden(); assert.equal(new Set(b).size, b.length, b.join()); assert.ok(b.every((n) => !/^(0[245]|13)-\w+(-bestuur)?(-760|-1280)?\.webp/.test(n)), `alleen mobiele varianten: ${b}`);
   await p.cdp('Emulation.setTouchEmulationEnabled', { enabled: false });
-  for (const [s, n] of [[B, 'bestuur'], [E, 'eigenaar']]) for (const i of [1, 2, 3]) { await label(s, i); await wacht(250); await vakFoto(`mobiel-voorbeeld-${n}-${i}`, s, 8); }
+  for (const [s, n] of [[B, 'bestuur'], [E, 'eigenaar']]) for (const i of s === B ? [1, 2, 3, 4] : [1, 2, 3]) { await label(s, i); await wacht(250); await vakFoto(`mobiel-voorbeeld-${n}-${i}`, s, 8); }
   assert.ok(p.verzoeken.every((v) => v.url.startsWith(url) || v.url.startsWith('data:')), 'geen derden');
 });
 
 test('200% zoom en contrast', async () => {
   await open(720, 450);
-  for (const s of [B, E]) for (const i of [1, 2, 3]) { await label(s, i); assert.ok(await p.js('document.documentElement.scrollWidth <= innerWidth')); }
+  for (const s of [B, E]) for (const i of s === B ? [1, 2, 3, 4] : [1, 2, 3]) { await label(s, i); assert.ok(await p.js('document.documentElement.scrollWidth <= innerWidth')); }
   const zwak = await p.js(`(() => {
     const rgb = (c) => c.match(/[\\d.]+/g).map(Number);
     const L = (c) => c.slice(0, 3).map((v) => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
     const grond = (e) => { for (; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length < 4 || c[3] === 1) return c; } return [255, 255, 255]; };
-    return [...document.querySelectorAll('.voorbeeld-intro *, .toon *')].filter((e) => !e.disabled && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).flatMap((e) => {
+    return [...document.querySelectorAll('.voorbeeld-intro *, .toon *, .verg *')].filter((e) => !e.disabled && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).flatMap((e) => {
       const s = getComputedStyle(e), a = L(rgb(s.color)), b = L(grond(e)); const r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
       return r < (parseFloat(s.fontSize) >= 24 ? 3 : 4.5) ? [e.textContent.slice(0, 30) + ' ' + r.toFixed(2)] : []; });
   })()`);

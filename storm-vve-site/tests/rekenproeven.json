@@ -1,0 +1,2862 @@
+{
+  "context": "Actieve reguliere VvE, alle waarden in eurocenten incl. btw, lege lijst = zelf vergaderen. Zonder overig meerwerk.",
+  "tariefjaar": 2027,
+  "inrichting": 19500,
+  "vergaderprijzen": {
+    "uitleg": 8000,
+    "online": 14900,
+    "locatie": 19500
+  },
+  "gevallen": [
+    {
+      "woningen": 2,
+      "keuzes": [],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 0,
+      "voorbeeldjaar": 58800,
+      "eerstetwaalfmaanden": 78300
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 66800,
+      "eerstetwaalfmaanden": 86300
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 73700,
+      "eerstetwaalfmaanden": 93200
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 78300,
+      "eerstetwaalfmaanden": 97800
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 74800,
+      "eerstetwaalfmaanden": 94300
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 81700,
+      "eerstetwaalfmaanden": 101200
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 86300,
+      "eerstetwaalfmaanden": 105800
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 81700,
+      "eerstetwaalfmaanden": 101200
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 88600,
+      "eerstetwaalfmaanden": 108100
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 93200,
+      "eerstetwaalfmaanden": 112700
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 86300,
+      "eerstetwaalfmaanden": 105800
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 93200,
+      "eerstetwaalfmaanden": 112700
+    },
+    {
+      "woningen": 2,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 97800,
+      "eerstetwaalfmaanden": 117300
+    },
+    {
+      "woningen": 3,
+      "keuzes": [],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 0,
+      "voorbeeldjaar": 58800,
+      "eerstetwaalfmaanden": 78300
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 66800,
+      "eerstetwaalfmaanden": 86300
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 73700,
+      "eerstetwaalfmaanden": 93200
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 78300,
+      "eerstetwaalfmaanden": 97800
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 74800,
+      "eerstetwaalfmaanden": 94300
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 81700,
+      "eerstetwaalfmaanden": 101200
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 86300,
+      "eerstetwaalfmaanden": 105800
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 81700,
+      "eerstetwaalfmaanden": 101200
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 88600,
+      "eerstetwaalfmaanden": 108100
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 93200,
+      "eerstetwaalfmaanden": 112700
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 86300,
+      "eerstetwaalfmaanden": 105800
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 93200,
+      "eerstetwaalfmaanden": 112700
+    },
+    {
+      "woningen": 3,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 4900,
+      "basisjaar": 58800,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 97800,
+      "eerstetwaalfmaanden": 117300
+    },
+    {
+      "woningen": 4,
+      "keuzes": [],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 0,
+      "voorbeeldjaar": 70800,
+      "eerstetwaalfmaanden": 90300
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 78800,
+      "eerstetwaalfmaanden": 98300
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 85700,
+      "eerstetwaalfmaanden": 105200
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 90300,
+      "eerstetwaalfmaanden": 109800
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 86800,
+      "eerstetwaalfmaanden": 106300
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 93700,
+      "eerstetwaalfmaanden": 113200
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 98300,
+      "eerstetwaalfmaanden": 117800
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 93700,
+      "eerstetwaalfmaanden": 113200
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 100600,
+      "eerstetwaalfmaanden": 120100
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 105200,
+      "eerstetwaalfmaanden": 124700
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 98300,
+      "eerstetwaalfmaanden": 117800
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 105200,
+      "eerstetwaalfmaanden": 124700
+    },
+    {
+      "woningen": 4,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 5900,
+      "basisjaar": 70800,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 109800,
+      "eerstetwaalfmaanden": 129300
+    },
+    {
+      "woningen": 5,
+      "keuzes": [],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 0,
+      "voorbeeldjaar": 78000,
+      "eerstetwaalfmaanden": 97500
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 86000,
+      "eerstetwaalfmaanden": 105500
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 92900,
+      "eerstetwaalfmaanden": 112400
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 97500,
+      "eerstetwaalfmaanden": 117000
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 94000,
+      "eerstetwaalfmaanden": 113500
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 100900,
+      "eerstetwaalfmaanden": 120400
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 105500,
+      "eerstetwaalfmaanden": 125000
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 100900,
+      "eerstetwaalfmaanden": 120400
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 107800,
+      "eerstetwaalfmaanden": 127300
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 112400,
+      "eerstetwaalfmaanden": 131900
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 105500,
+      "eerstetwaalfmaanden": 125000
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 112400,
+      "eerstetwaalfmaanden": 131900
+    },
+    {
+      "woningen": 5,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 6500,
+      "basisjaar": 78000,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 117000,
+      "eerstetwaalfmaanden": 136500
+    },
+    {
+      "woningen": 6,
+      "keuzes": [],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 0,
+      "voorbeeldjaar": 82800,
+      "eerstetwaalfmaanden": 102300
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 90800,
+      "eerstetwaalfmaanden": 110300
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 97700,
+      "eerstetwaalfmaanden": 117200
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 102300,
+      "eerstetwaalfmaanden": 121800
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 98800,
+      "eerstetwaalfmaanden": 118300
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 105700,
+      "eerstetwaalfmaanden": 125200
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 110300,
+      "eerstetwaalfmaanden": 129800
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 105700,
+      "eerstetwaalfmaanden": 125200
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 112600,
+      "eerstetwaalfmaanden": 132100
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 117200,
+      "eerstetwaalfmaanden": 136700
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 110300,
+      "eerstetwaalfmaanden": 129800
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 117200,
+      "eerstetwaalfmaanden": 136700
+    },
+    {
+      "woningen": 6,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 6900,
+      "basisjaar": 82800,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 121800,
+      "eerstetwaalfmaanden": 141300
+    },
+    {
+      "woningen": 7,
+      "keuzes": [],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 0,
+      "voorbeeldjaar": 90000,
+      "eerstetwaalfmaanden": 109500
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 98000,
+      "eerstetwaalfmaanden": 117500
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 104900,
+      "eerstetwaalfmaanden": 124400
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 109500,
+      "eerstetwaalfmaanden": 129000
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 106000,
+      "eerstetwaalfmaanden": 125500
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 112900,
+      "eerstetwaalfmaanden": 132400
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 117500,
+      "eerstetwaalfmaanden": 137000
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 112900,
+      "eerstetwaalfmaanden": 132400
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 119800,
+      "eerstetwaalfmaanden": 139300
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 124400,
+      "eerstetwaalfmaanden": 143900
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 117500,
+      "eerstetwaalfmaanden": 137000
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 124400,
+      "eerstetwaalfmaanden": 143900
+    },
+    {
+      "woningen": 7,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 7500,
+      "basisjaar": 90000,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 129000,
+      "eerstetwaalfmaanden": 148500
+    },
+    {
+      "woningen": 8,
+      "keuzes": [],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 0,
+      "voorbeeldjaar": 94800,
+      "eerstetwaalfmaanden": 114300
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 102800,
+      "eerstetwaalfmaanden": 122300
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 109700,
+      "eerstetwaalfmaanden": 129200
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 114300,
+      "eerstetwaalfmaanden": 133800
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 110800,
+      "eerstetwaalfmaanden": 130300
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 117700,
+      "eerstetwaalfmaanden": 137200
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 122300,
+      "eerstetwaalfmaanden": 141800
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 117700,
+      "eerstetwaalfmaanden": 137200
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 124600,
+      "eerstetwaalfmaanden": 144100
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 129200,
+      "eerstetwaalfmaanden": 148700
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 122300,
+      "eerstetwaalfmaanden": 141800
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 129200,
+      "eerstetwaalfmaanden": 148700
+    },
+    {
+      "woningen": 8,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 7900,
+      "basisjaar": 94800,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 133800,
+      "eerstetwaalfmaanden": 153300
+    },
+    {
+      "woningen": 9,
+      "keuzes": [],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 0,
+      "voorbeeldjaar": 102000,
+      "eerstetwaalfmaanden": 121500
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 110000,
+      "eerstetwaalfmaanden": 129500
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 116900,
+      "eerstetwaalfmaanden": 136400
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 121500,
+      "eerstetwaalfmaanden": 141000
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 118000,
+      "eerstetwaalfmaanden": 137500
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 124900,
+      "eerstetwaalfmaanden": 144400
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 129500,
+      "eerstetwaalfmaanden": 149000
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 124900,
+      "eerstetwaalfmaanden": 144400
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 131800,
+      "eerstetwaalfmaanden": 151300
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 136400,
+      "eerstetwaalfmaanden": 155900
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 129500,
+      "eerstetwaalfmaanden": 149000
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 136400,
+      "eerstetwaalfmaanden": 155900
+    },
+    {
+      "woningen": 9,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 8500,
+      "basisjaar": 102000,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 141000,
+      "eerstetwaalfmaanden": 160500
+    },
+    {
+      "woningen": 10,
+      "keuzes": [],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 0,
+      "voorbeeldjaar": 106800,
+      "eerstetwaalfmaanden": 126300
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 114800,
+      "eerstetwaalfmaanden": 134300
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 121700,
+      "eerstetwaalfmaanden": 141200
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 126300,
+      "eerstetwaalfmaanden": 145800
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 122800,
+      "eerstetwaalfmaanden": 142300
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 129700,
+      "eerstetwaalfmaanden": 149200
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 134300,
+      "eerstetwaalfmaanden": 153800
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 129700,
+      "eerstetwaalfmaanden": 149200
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 136600,
+      "eerstetwaalfmaanden": 156100
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 141200,
+      "eerstetwaalfmaanden": 160700
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 134300,
+      "eerstetwaalfmaanden": 153800
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 141200,
+      "eerstetwaalfmaanden": 160700
+    },
+    {
+      "woningen": 10,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 8900,
+      "basisjaar": 106800,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 145800,
+      "eerstetwaalfmaanden": 165300
+    },
+    {
+      "woningen": 11,
+      "keuzes": [],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 0,
+      "voorbeeldjaar": 111600,
+      "eerstetwaalfmaanden": 131100
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 119600,
+      "eerstetwaalfmaanden": 139100
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 126500,
+      "eerstetwaalfmaanden": 146000
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 131100,
+      "eerstetwaalfmaanden": 150600
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 127600,
+      "eerstetwaalfmaanden": 147100
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 134500,
+      "eerstetwaalfmaanden": 154000
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 139100,
+      "eerstetwaalfmaanden": 158600
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 134500,
+      "eerstetwaalfmaanden": 154000
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 141400,
+      "eerstetwaalfmaanden": 160900
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 146000,
+      "eerstetwaalfmaanden": 165500
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 139100,
+      "eerstetwaalfmaanden": 158600
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 146000,
+      "eerstetwaalfmaanden": 165500
+    },
+    {
+      "woningen": 11,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 9300,
+      "basisjaar": 111600,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 150600,
+      "eerstetwaalfmaanden": 170100
+    },
+    {
+      "woningen": 12,
+      "keuzes": [],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 0,
+      "voorbeeldjaar": 116400,
+      "eerstetwaalfmaanden": 135900
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 124400,
+      "eerstetwaalfmaanden": 143900
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 131300,
+      "eerstetwaalfmaanden": 150800
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 135900,
+      "eerstetwaalfmaanden": 155400
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 132400,
+      "eerstetwaalfmaanden": 151900
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 139300,
+      "eerstetwaalfmaanden": 158800
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 143900,
+      "eerstetwaalfmaanden": 163400
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 139300,
+      "eerstetwaalfmaanden": 158800
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 146200,
+      "eerstetwaalfmaanden": 165700
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 150800,
+      "eerstetwaalfmaanden": 170300
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 143900,
+      "eerstetwaalfmaanden": 163400
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 150800,
+      "eerstetwaalfmaanden": 170300
+    },
+    {
+      "woningen": 12,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 9700,
+      "basisjaar": 116400,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 155400,
+      "eerstetwaalfmaanden": 174900
+    },
+    {
+      "woningen": 13,
+      "keuzes": [],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 0,
+      "voorbeeldjaar": 121200,
+      "eerstetwaalfmaanden": 140700
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 129200,
+      "eerstetwaalfmaanden": 148700
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 136100,
+      "eerstetwaalfmaanden": 155600
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 140700,
+      "eerstetwaalfmaanden": 160200
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 137200,
+      "eerstetwaalfmaanden": 156700
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 144100,
+      "eerstetwaalfmaanden": 163600
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 148700,
+      "eerstetwaalfmaanden": 168200
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 144100,
+      "eerstetwaalfmaanden": 163600
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 151000,
+      "eerstetwaalfmaanden": 170500
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 155600,
+      "eerstetwaalfmaanden": 175100
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 148700,
+      "eerstetwaalfmaanden": 168200
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 155600,
+      "eerstetwaalfmaanden": 175100
+    },
+    {
+      "woningen": 13,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 10100,
+      "basisjaar": 121200,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 160200,
+      "eerstetwaalfmaanden": 179700
+    },
+    {
+      "woningen": 14,
+      "keuzes": [],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 0,
+      "voorbeeldjaar": 126000,
+      "eerstetwaalfmaanden": 145500
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 134000,
+      "eerstetwaalfmaanden": 153500
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 140900,
+      "eerstetwaalfmaanden": 160400
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 145500,
+      "eerstetwaalfmaanden": 165000
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 142000,
+      "eerstetwaalfmaanden": 161500
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 148900,
+      "eerstetwaalfmaanden": 168400
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 153500,
+      "eerstetwaalfmaanden": 173000
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 148900,
+      "eerstetwaalfmaanden": 168400
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 155800,
+      "eerstetwaalfmaanden": 175300
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 160400,
+      "eerstetwaalfmaanden": 179900
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 153500,
+      "eerstetwaalfmaanden": 173000
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 160400,
+      "eerstetwaalfmaanden": 179900
+    },
+    {
+      "woningen": 14,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 10500,
+      "basisjaar": 126000,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 165000,
+      "eerstetwaalfmaanden": 184500
+    },
+    {
+      "woningen": 15,
+      "keuzes": [],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 0,
+      "voorbeeldjaar": 130800,
+      "eerstetwaalfmaanden": 150300
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 138800,
+      "eerstetwaalfmaanden": 158300
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 145700,
+      "eerstetwaalfmaanden": 165200
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 150300,
+      "eerstetwaalfmaanden": 169800
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 146800,
+      "eerstetwaalfmaanden": 166300
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 153700,
+      "eerstetwaalfmaanden": 173200
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 158300,
+      "eerstetwaalfmaanden": 177800
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 153700,
+      "eerstetwaalfmaanden": 173200
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 160600,
+      "eerstetwaalfmaanden": 180100
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 165200,
+      "eerstetwaalfmaanden": 184700
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 158300,
+      "eerstetwaalfmaanden": 177800
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 165200,
+      "eerstetwaalfmaanden": 184700
+    },
+    {
+      "woningen": 15,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 10900,
+      "basisjaar": 130800,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 169800,
+      "eerstetwaalfmaanden": 189300
+    },
+    {
+      "woningen": 16,
+      "keuzes": [],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 0,
+      "voorbeeldjaar": 135600,
+      "eerstetwaalfmaanden": 155100
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 143600,
+      "eerstetwaalfmaanden": 163100
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 150500,
+      "eerstetwaalfmaanden": 170000
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 155100,
+      "eerstetwaalfmaanden": 174600
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 151600,
+      "eerstetwaalfmaanden": 171100
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 158500,
+      "eerstetwaalfmaanden": 178000
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 163100,
+      "eerstetwaalfmaanden": 182600
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 158500,
+      "eerstetwaalfmaanden": 178000
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 165400,
+      "eerstetwaalfmaanden": 184900
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 170000,
+      "eerstetwaalfmaanden": 189500
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 163100,
+      "eerstetwaalfmaanden": 182600
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 170000,
+      "eerstetwaalfmaanden": 189500
+    },
+    {
+      "woningen": 16,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 11300,
+      "basisjaar": 135600,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 174600,
+      "eerstetwaalfmaanden": 194100
+    },
+    {
+      "woningen": 17,
+      "keuzes": [],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 0,
+      "voorbeeldjaar": 140400,
+      "eerstetwaalfmaanden": 159900
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 148400,
+      "eerstetwaalfmaanden": 167900
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 155300,
+      "eerstetwaalfmaanden": 174800
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 159900,
+      "eerstetwaalfmaanden": 179400
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 156400,
+      "eerstetwaalfmaanden": 175900
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 163300,
+      "eerstetwaalfmaanden": 182800
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 167900,
+      "eerstetwaalfmaanden": 187400
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 163300,
+      "eerstetwaalfmaanden": 182800
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 170200,
+      "eerstetwaalfmaanden": 189700
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 174800,
+      "eerstetwaalfmaanden": 194300
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 167900,
+      "eerstetwaalfmaanden": 187400
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 174800,
+      "eerstetwaalfmaanden": 194300
+    },
+    {
+      "woningen": 17,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 11700,
+      "basisjaar": 140400,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 179400,
+      "eerstetwaalfmaanden": 198900
+    },
+    {
+      "woningen": 18,
+      "keuzes": [],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 0,
+      "voorbeeldjaar": 145200,
+      "eerstetwaalfmaanden": 164700
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 153200,
+      "eerstetwaalfmaanden": 172700
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 160100,
+      "eerstetwaalfmaanden": 179600
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 164700,
+      "eerstetwaalfmaanden": 184200
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 161200,
+      "eerstetwaalfmaanden": 180700
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 168100,
+      "eerstetwaalfmaanden": 187600
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 172700,
+      "eerstetwaalfmaanden": 192200
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 168100,
+      "eerstetwaalfmaanden": 187600
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 175000,
+      "eerstetwaalfmaanden": 194500
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 179600,
+      "eerstetwaalfmaanden": 199100
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 172700,
+      "eerstetwaalfmaanden": 192200
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 179600,
+      "eerstetwaalfmaanden": 199100
+    },
+    {
+      "woningen": 18,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 12100,
+      "basisjaar": 145200,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 184200,
+      "eerstetwaalfmaanden": 203700
+    },
+    {
+      "woningen": 19,
+      "keuzes": [],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 0,
+      "voorbeeldjaar": 150000,
+      "eerstetwaalfmaanden": 169500
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 158000,
+      "eerstetwaalfmaanden": 177500
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 164900,
+      "eerstetwaalfmaanden": 184400
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 169500,
+      "eerstetwaalfmaanden": 189000
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 166000,
+      "eerstetwaalfmaanden": 185500
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 172900,
+      "eerstetwaalfmaanden": 192400
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 177500,
+      "eerstetwaalfmaanden": 197000
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 172900,
+      "eerstetwaalfmaanden": 192400
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 179800,
+      "eerstetwaalfmaanden": 199300
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 184400,
+      "eerstetwaalfmaanden": 203900
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 177500,
+      "eerstetwaalfmaanden": 197000
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 184400,
+      "eerstetwaalfmaanden": 203900
+    },
+    {
+      "woningen": 19,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 12500,
+      "basisjaar": 150000,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 189000,
+      "eerstetwaalfmaanden": 208500
+    },
+    {
+      "woningen": 20,
+      "keuzes": [],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 0,
+      "voorbeeldjaar": 154800,
+      "eerstetwaalfmaanden": 174300
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "uitleg"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 8000,
+      "voorbeeldjaar": 162800,
+      "eerstetwaalfmaanden": 182300
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "online"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 14900,
+      "voorbeeldjaar": 169700,
+      "eerstetwaalfmaanden": 189200
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "locatie"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 19500,
+      "voorbeeldjaar": 174300,
+      "eerstetwaalfmaanden": 193800
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "uitleg",
+        "uitleg"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 16000,
+      "voorbeeldjaar": 170800,
+      "eerstetwaalfmaanden": 190300
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "uitleg",
+        "online"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 177700,
+      "eerstetwaalfmaanden": 197200
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "uitleg",
+        "locatie"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 182300,
+      "eerstetwaalfmaanden": 201800
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "online",
+        "uitleg"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 22900,
+      "voorbeeldjaar": 177700,
+      "eerstetwaalfmaanden": 197200
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "online",
+        "online"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 29800,
+      "voorbeeldjaar": 184600,
+      "eerstetwaalfmaanden": 204100
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "online",
+        "locatie"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 189200,
+      "eerstetwaalfmaanden": 208700
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "locatie",
+        "uitleg"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 27500,
+      "voorbeeldjaar": 182300,
+      "eerstetwaalfmaanden": 201800
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "locatie",
+        "online"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 34400,
+      "voorbeeldjaar": 189200,
+      "eerstetwaalfmaanden": 208700
+    },
+    {
+      "woningen": 20,
+      "keuzes": [
+        "locatie",
+        "locatie"
+      ],
+      "maand": 12900,
+      "basisjaar": 154800,
+      "begeleiding": 39000,
+      "voorbeeldjaar": 193800,
+      "eerstetwaalfmaanden": 213300
+    }
+  ]
+}

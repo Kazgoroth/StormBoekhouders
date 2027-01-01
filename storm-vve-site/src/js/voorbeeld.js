@@ -26,6 +26,10 @@ const bank = 236200, factuur = 24200, buffer = 200000;
 const reserve = 1560000, dakkosten = 2880000, maanden = 24;
 const inleg = dakCent * appartementen.length;
 const verwacht = reserve + maanden * inleg;
+// Halfjaar eerder: 1 januari 2028 tot juni 2029 is 18 maanden inleg. Zonder rente of indexatie.
+const tekortEerder = dakkosten - (reserve + 18 * inleg);
+// Prijzen zoals ze op de schermen 16 t/m 19 staan. Veranderen de tarieven, dan moeten die beelden opnieuw.
+const online = 14900, meerwerk = 14900;
 const lager = 24000, liftMeer = 12000;
 
 export const VB = Object.freeze({
@@ -36,6 +40,8 @@ export const VB = Object.freeze({
   terugCF: lager / appartementen.length - liftMeer / lift.deelnemers.length,
   reserve, inleg, maanden, inlegTotaal: maanden * inleg, verwacht, dakkosten, tekort: dakkosten - verwacht,
   ineens: (dakkosten - verwacht) / appartementen.length,
+  tekortEerder, ineensEerder: tekortEerder / appartementen.length, ineensVerschil: (tekortEerder - (dakkosten - verwacht)) / appartementen.length,
+  online, meerwerk, extraDiensten: online + meerwerk,
   extraMaand: Math.round((dakkosten - verwacht) / appartementen.length / maanden),
   verschil: bijdrage('C').totaal - bijdrage('A').totaal,
 });
